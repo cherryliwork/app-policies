@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Privacy policy for Penwren: on-device PDF processing, optional PDF-to-Word conversion, Document AI, user feedback and accountless credentials.">
+<meta name="author" content="Cherry Li">
+<title>Penwren · Privacy Policy / 隐私政策</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.75;color:#202637;background:#f6f8fc}
+body{margin:0}main{max-width:900px;min-width:0;margin:0 auto;padding:48px 24px 80px}header{border-bottom:1px solid #c9d1e3;padding-bottom:24px;margin-bottom:32px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.3;margin:12px 0}h2{margin-top:56px}h3{margin-top:30px}p{margin:16px 0}a{color:#2456b6;overflow-wrap:anywhere}code,.meta{overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px}section{scroll-margin-top:24px}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.brand{font-size:16px;font-weight:650;letter-spacing:.03em}.meta{color:#536078;margin-top:20px}.meta strong{color:#202637}
+.table{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}table{width:100%;border-collapse:collapse;min-width:530px}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid #c9d1e3}th{background:#e9eef8}
+footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#536078;font-size:14px}
+@media(prefers-color-scheme:dark){:root{background:#0c1120;color:#e1e7f3}.meta,footer{color:#aebcd4}.meta strong{color:#e1e7f3}a{color:#9dc1ff}th{background:#1a253a}th,td,header,footer{border-color:#35415b}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">Penwren</div>
+  <h1>Privacy Policy / <span lang="zh-CN">隐私政策</span></h1>
+  <div>app.penwren · Android</div>
+  <div class="meta">
+    <strong>Developer / Data Controller (<span lang="zh-CN">开发者／运营主体</span>):</strong> Cherry Li<br>
+    <strong>Privacy &amp; Data Deletion Contact (<span lang="zh-CN">隐私与数据删除联系邮箱</span>):</strong> <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a><br>
+    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-11-18
+  </div>
+  <nav aria-label="Policy language">
+    <a href="#english" lang="en">English</a>
+    <a href="#chinese" lang="zh-CN">中文</a>
+  </nav>
+</header>
+
+<section lang="en" id="english" aria-labelledby="english-heading">
+  <h2 id="english-heading">English</h2>
+  <p>Penwren is an Android PDF workspace for reading, scanning, editing, organizing, converting PDFs to Word, running optional Document AI explanations, and storing encrypted personal files locally in Vault. This policy explains what data is processed on-device, what is transmitted only when you trigger cloud features, how long data is kept, and how to contact us for questions or deletion.</p>
+
+  <h3>Summary of data processing</h3>
+  <div class="table" role="region" tabindex="0" aria-label="Data types, purposes and retention">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Feature / Data</th>
+          <th scope="col">Where Processed</th>
+          <th scope="col">Retention &amp; Deletion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PDF reading, document scan, offline flatten/refresh, reflow, editing, compression, merge/split, text-to-PDF, card/ID print, signatures, local reminders, Vault AES-GCM encrypted files</td>
+          <td>Strictly on-device (no upload on file open or save)</td>
+          <td>Stays in private app storage until you delete it, clear app storage, or uninstall; optional Android backup excludes encrypted Vault files, keys, UI/reminder prefs and cached credentials</td>
+        </tr>
+        <tr>
+          <td>PDF to Word conversion (selected PDF and generated .docx)</td>
+          <td>Uploaded over HTTPS to <code>https://penwren.suyoua.com</code> only when you tap Convert (OCR processed by Nutrient by default, or third-party Somark OXR only when you check “Use free recognition”)</td>
+          <td>Files and outputs are retained on Penwren servers for up to <strong>24 hours</strong> for download/recovery and then deleted (or deleted sooner if cancelled/failed); note that Somark OXR retains free-recognition inputs per its own service terms to improve recognition</td>
+        </tr>
+        <tr>
+          <td>Document AI requests &amp; generated answers</td>
+          <td>Selected document text/excerpt and prompt sent over HTTPS to <code>https://penwren.suyoua.com</code> and routed to configured LLM API providers only when you submit</td>
+          <td>Request inputs are erased once processing finishes, fails or is cancelled; generated answers are kept on Penwren servers for up to <strong>24 hours</strong> for background delivery (and deleted early when cleared)</td>
+        </tr>
+        <tr>
+          <td>Operational &amp; conversion telemetry (status, duration, token/char counts, error codes, random session token hash, Android Keystore ECDSA P-256 public key, hashed IP)</td>
+          <td>Penwren server (no document body text)</td>
+          <td>Retained for up to <strong>30 days</strong> for quota enforcement, abuse prevention and fault diagnosis</td>
+        </tr>
+        <tr>
+          <td>In-app Feedback (message, category, app version, optional contact text &amp; failure/diagnostic notes)</td>
+          <td>Sent over HTTPS to Penwren servers only when you submit feedback</td>
+          <td>Retained until resolved or you request deletion via <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a></td>
+        </tr>
+        <tr>
+          <td>On-device Google ML Kit Document Scanner &amp; Text Recognition SDK telemetry</td>
+          <td>Google ML Kit SDK on-device &amp; Google SDK diagnostics (no document text or images uploaded by Penwren)</td>
+          <td>Uses an internal ML Kit installation ID and basic SDK operational metrics per Google’s ML Kit terms</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>1. On-Device Document Processing &amp; Vault</h3>
+  <p>Picking or viewing a file never uploads it. Camera access (<code>CAMERA</code>) is used exclusively on-device for scanning documents, ID cards, photos and handwritten signatures. Encrypted Vault files are sealed locally using hardware-backed Android Keystore keys when available and never leave your device unless you explicitly share/export them.</p>
+
+  <h3>2. PDF to Word Cloud Conversion</h3>
+  <p>Only when you tap <strong>Convert</strong> is your chosen PDF uploaded over TLS/HTTPS to <code>https://penwren.suyoua.com</code>. Unless you opt into <strong>Use free recognition</strong>, OCR is handled by Nutrient as a processor without using your document to train models. If you enable <strong>Use free recognition</strong>, the document is forwarded to the third-party Somark OXR service, which uses submitted documents to improve recognition quality.</p>
+
+  <h3>3. Document AI &amp; Content Reporting</h3>
+  <p>Document AI transmits only the text you select or extract along with your prompt after you confirm submission. Vault filenames and Vault contents are never attached to automatic diagnostics or feedback forms. You can report inappropriate or inaccurate AI outputs using the in-app <strong>Report content</strong> button, which opens Feedback pre-set to Problem without attaching any Vault files.</p>
+
+  <h3>4. Accountless Architecture &amp; Security</h3>
+  <p>Penwren does not have user accounts, passwords, advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped ECDSA P-256 hardware/Keystore signing key — never IMEI, MAC addresses or Advertising IDs.</p>
+
+  <h3>5. User Rights, Data Deletion &amp; Contact</h3>
+  <p>Because Penwren has no user accounts, you can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request early deletion of submitted feedback or to raise any privacy question, contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
+
+  <h3>6. Hosting &amp; Policy Updates</h3>
+  <p>When you view this page on GitHub Pages, GitHub hosts the static page and may log visitor IP addresses for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This page itself contains no analytics or tracking scripts.</p>
+</section>
+
+<section lang="zh-CN" id="chinese" aria-labelledby="chinese-heading">
+  <h2 id="chinese-heading">中文</h2>
+  <p>Penwren 是一款面向 Android 的文档与 PDF 工具，提供本地阅读、扫描、编辑、整理、PDF 转 Word、可选文档 AI 解读以及本地加密保险柜功能。本政策说明应用在设备本地与云端分别处理哪些数据、保留期限，以及您的删除权与联系方式。</p>
+
+  <h3>数据处理摘要</h3>
+  <div class="table" role="region" tabindex="0" aria-label="数据类型、处理位置与保留期限">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">功能／数据</th>
+          <th scope="col">处理位置与方式</th>
+          <th scope="col">保留与删除机制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PDF 阅读、文档扫描、离线展平／翻新、内容重排、PDF 编辑、压缩、合并与拆分、文字转 PDF、卡证打印、证件照、手写签名、本地提醒及加密保险柜</td>
+          <td>仅在手机本地处理（打开或保存文件均不上传）</td>
+          <td>保留在应用私有目录，直到您主动删除、清除应用存储或卸载；系统备份排除保险柜密钥、文件及缓存凭据</td>
+        </tr>
+        <tr>
+          <td>PDF 转 Word（所选 PDF 与生成的 .docx）</td>
+          <td>仅在点击“开始转换”后通过 HTTPS 上传至 <code>https://penwren.suyoua.com</code>（默认由受托方 Nutrient 处理；仅当您勾选“使用免费识别”时才转发第三方 Somark OXR）</td>
+          <td>服务器文件与结果最多保留 <strong>24 小时</strong>以便下载／恢复，随后自动删除（取消或失败会提前清除）；Somark OXR 会按其条款使用免费识别文档改进识别效果</td>
+        </tr>
+        <tr>
+          <td>文档 AI 请求与生成回复</td>
+          <td>仅在确认发送后将提取文本与提问通过 HTTPS 发往 <code>https://penwren.suyoua.com</code> 并转交配置的大模型 API 服务商</td>
+          <td>请求输入在任务完成、失败或取消后即行清除；生成结果最多在服务器保留 <strong>24 小时</strong>供后台取回（清除任务即提前删除）</td>
+        </tr>
+        <tr>
+          <td>运行与转换记录（状态、耗时、字符／token 计数、错误码、随机会话凭据哈希、Android Keystore ECDSA P-256 公钥、IP 哈希）</td>
+          <td>Penwren 服务器（不含文档正文）</td>
+          <td>最多保留 <strong>30 天</strong>，用于额度控制、防滥用与故障排查</td>
+        </tr>
+        <tr>
+          <td>应用内意见反馈（分类、反馈正文、应用版本、选填联系方式与报错摘要）</td>
+          <td>仅在您点击提交后通过 HTTPS 上传至 Penwren 服务器</td>
+          <td>保留至问题处理完成或您来信 <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a> 请求删除</td>
+        </tr>
+        <tr>
+          <td>内置离线 Google ML Kit 扫描与文字识别组件诊断数据</td>
+          <td>设备本地执行识别；SDK 本身会记录安装实例 ID 与基础组件遥测（Penwren 不会上传扫描原图或识别文本）</td>
+          <td>由 Google ML Kit SDK 按其服务条款处理基础技术指标</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>一、本地处理与加密保险柜</h3>
+  <p>选择或浏览文件不会触发上传。相机权限（<code>CAMERA</code>）仅在本地用于拍照扫描、卡证／证件照制作与签名采集。保险柜文件由系统 Android Keystore 密钥（支持时使用硬件级保护）本地加密保存，除非您主动分享或导出，否则不会离开设备。</p>
+
+  <h3>二、PDF 转 Word 与第三方免费识别</h3>
+  <p>仅当您主动点击“开始转换”后，选定文件才会加密上传至 <code>https://penwren.suyoua.com</code>。未勾选“使用免费识别”时，由 Nutrient 作为受托处理方提供识别；仅当您明确勾选“使用免费识别”后，文档才会被送往第三方 Somark OXR，并可能被其用于改进识别模型。</p>
+
+  <h3>三、文档 AI 与内容举报</h3>
+  <p>AI 解读仅发送您选定或提取的文字与提问内容，绝不会自动附带保险柜文件名或文档。在任意 AI 回复卡片上，您都可以点击“举报内容”跳转至反馈页报告不当或错误生成结果。</p>
+
+  <h3>四、免账号机制与安全</h3>
+  <p>Penwren 无需注册或登录账号，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。</p>
+
+  <h3>五、数据删除与联系我们</h3>
+  <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除已提交的反馈记录或有任何隐私疑问，请联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
+
+  <h3>六、页面托管说明</h3>
+  <p>本网页托管于 GitHub Pages，访问时 GitHub 可能会基于安全原因记录访问 IP（详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>）。本页面自身不包含任何分析或追踪脚本。</p>
+</section>
+
+<footer>Penwren · Privacy Policy · Data Controller: Cherry Li (<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>)</footer>
+</main>
+</body>
+</html>
