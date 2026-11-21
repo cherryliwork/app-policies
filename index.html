@@ -13,7 +13,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 @media(prefers-color-scheme:dark){:root{background:#0c1120;color:#e1e7f3}.meta,footer{color:#aebcd4}.meta strong{color:#e1e7f3}a{color:#9dc1ff}aside{background:#332918;border-color:#806432}th{background:#1a253a}th,td,header,footer{border-color:#35415b}}
 </style></head><body><main><header><div class="brand">Rulivol</div><h1>Privacy Policy / <span lang="zh-CN">隐私政策</span></h1>
 <div>0.0.1 closed test / <span lang="zh-CN">封闭测试</span> · app.rulivol</div>
-<div class="meta"><strong>Developer / <span lang="zh-CN">开发者:</span></strong> CherryLI<br><strong>Privacy and support / <span lang="zh-CN">隐私与支持:</span></strong> <a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a><br><strong>Effective date / <span lang="zh-CN">生效日期:</span></strong> 2026-11-09</div>
+<div class="meta"><strong>Developer / <span lang="zh-CN">开发者:</span></strong> CherryLI<br><strong>Privacy and support / <span lang="zh-CN">隐私与支持:</span></strong> <a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a><br><strong>Effective date / <span lang="zh-CN">生效日期:</span></strong> 2026-11-21</div>
 <nav aria-label="Policy language"><a href="#english" lang="en">English</a><a href="#chinese" lang="zh-CN">中文</a></nav></header><section lang="en" id="english" aria-labelledby="english-heading">
 <h2 id="english-heading">English</h2>
 <p>Rulivol sets device media volume according to the app in front, time slots and audio output. This policy explains data processing by the app, voluntary email support and this policy website. The developer and support contact are listed at the top of this page.</p>
@@ -36,7 +36,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <p>If a data file is corrupt or unreadable, a private recovery copy may be kept to avoid overwriting potentially recoverable data. Such copies may contain older records and remain until you clear app storage or uninstall. They are not uploaded or included in a settings export.</p>
 <p>Automatic learning is off by default. Turning it off stops automatic adoption of rules; local habit suggestions may still use your manual adjustments. You can forget a habit or an app’s samples in the Habits screen. This also removes corresponding learned time slots while retaining manually created groups and time slots.</p>
 <h3>Sharing, backups and network access</h3>
-<p>Rulivol has no advertising SDK, third-party tracking or analytics uploads. It does not send rules, detected apps, activity, habits or Bluetooth names to a developer server. This closed-test build disables purchasing and runtime network access and does not charge you.</p>
+<p>Rulivol has no advertising SDK, third-party tracking or developer analytics uploads. It does not send rules, detected apps, activity, habits or Bluetooth names to a developer server. In production releases, network access is used solely by the Google Play Billing Library to load product pricing, verify/restore one-time Pro purchases and acknowledge orders with Google Play (closed-test <code>beta</code> builds disable purchasing and remove network permissions).</p>
 <p>App data is excluded from automatic cloud backup and system device transfer. A settings export is written only to your selected location and contains groups, time slots, settings and any app package names or Bluetooth names configured in them. It excludes activity, manual adjustment samples, daily statistics, purchase tokens, consent and automation state. Your chosen file or cloud storage provider may sync the exported file under its own settings. Rulivol cannot delete those exported copies after you uninstall it.</p>
 <p>Import reads a settings file that you choose. After an import, automation and the imported groups remain off; review the settings before enabling them. An imported file does not grant Accessibility consent or turn on the service for you.</p>
 <p>Google Play and Android may process distribution, installation and system diagnostic data under their own terms; see <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. These platform services do not mean that the app uploads the local records described above to Google.</p>
@@ -46,8 +46,8 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <h3>Email support and this policy website</h3>
 <p>No Rulivol account is required. If you email <a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a>, we receive your email address and any name, message text, screenshots or other attachments you choose to send. We use this information to respond to your request and troubleshoot the issue you report. Send only information needed for that purpose. We retain this correspondence only as long as needed to handle your request, and delete it after completion when it is no longer needed. You can use the same email address to request deletion. Your email provider handles the message under its own terms; the Rulivol app does not upload feedback automatically.</p>
 <p>When you view this policy on GitHub Pages, GitHub hosts the page and logs visitors’ IP addresses for security purposes, even if visitors are not signed in. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">About GitHub Pages</a> and the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This policy page contains no advertising, analytics or tracking scripts.</p>
-<h3>Future releases and policy changes</h3>
-<p>A later purchase-enabled release may receive Google Play purchase receipts, product and purchase states, signatures and purchase tokens for on-device signature verification, unlocking purchased features and acknowledging purchases with Google Play. Google Play handles payment details. This flow is not active in the current closed-test build.</p>
+<h3>Purchases and policy changes</h3>
+<p>Production releases use Google Play Billing for the optional one-time Pro unlock. Rulivol receives Google Play purchase receipts, product and purchase states, RSA signatures and purchase tokens solely for on-device signature verification, unlocking Pro features and acknowledging purchases with Google Play. Payment processing is handled directly by Google Play; Rulivol does not receive or store payment card numbers or operate a backend billing server. Google Play Billing’s library may transmit standard Play service telemetry/diagnostics under Google’s terms.</p>
 <p>Changes to data use, retention, purchasing or any future server or diagnostic uploads will be described in an updated policy on this page, with a revised effective date. The policy accompanying the version you use will explain the processing that applies to that version.</p>
 </section>
 <section lang="zh-CN" id="chinese" aria-labelledby="chinese-heading">
@@ -72,7 +72,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <p>文件损坏或无法读取时，原文件可能作为私有的损坏数据恢复副本保留，避免直接覆盖并丢失可恢复内容。这类副本可能包含旧记录，并保留至你清除应用数据或卸载；不上传，也不包含在设置导出中。</p>
 <p>「自动学习」默认关闭。关闭它会停止自动把建议变为规则；本地习惯建议仍可使用手动调整样本。你可以在习惯页忘掉某条习惯或某个应用的记录；对应学来的时段也会删除，手动创建的分组和时段保留。</p>
 <h3>分享、备份与网络</h3>
-<p>Rulivol 没有广告 SDK、第三方追踪或应用内分析上报，不向开发者服务器上传规则、应用识别、动态、习惯或蓝牙名称。本轮封测构建禁用购买和运行时网络访问，不会发起收费。</p>
+<p>Rulivol 没有广告 SDK、第三方追踪或开发者侧分析上报，不向开发者服务器上传规则、应用识别、动态、习惯或蓝牙名称。正式发布版本仅在启用 Google Play 计费时使用网络，用于拉取一次性 Pro 商品价格、恢复已购权益以及向 Google Play 确认订单（封测 <code>beta</code> 构建仍禁用购买并移除网络权限）。</p>
 <p>应用数据不参与自动云备份或系统设备迁移。你主动导出的设置文件只写到你选择的位置，包含分组、时段、设置以及其中配置的应用包名和蓝牙名称；不包含动态、手动调整样本、每日统计、购买 token、授权或自动化运行状态。你选用的文件或云存储服务可能按自身设置同步文件。Rulivol 无法在卸载后删除这些导出副本。</p>
 <p>导入只读取你选择的设置文件。导入后自动化和导入的分组保持关闭；请先核对设置，再自行启用。导入文件不会代替你同意无障碍说明或开启系统服务。</p>
 <p>Google Play 或 Android 可能按自身服务条款处理应用分发、安装和系统诊断信息。其处理方式见 <a href="https://policies.google.com/privacy">Google 隐私政策</a>；这不表示 Rulivol 将上述本地记录上传给 Google。</p>
@@ -82,7 +82,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <h3>邮件支持与本政策网页</h3>
 <p>本轮应用不要求建立 Rulivol 账号。若你发送邮件至 <a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a>，我们会收到你的邮箱地址，以及你主动提供的姓名、正文、截图或其他附件。这些信息用于响应你的请求和排查你报告的问题；请只提供处理该问题所需的信息。我们仅在处理请求所需的时间内保留邮件，请求处理完成且不再需要时删除。你可以通过同一邮箱提出删除请求。你的邮件服务商按其自身条款处理邮件；Rulivol 应用不会自动上传反馈。</p>
 <p>通过 GitHub Pages 访问本政策时，网页由 GitHub 托管。GitHub 会出于安全目的记录访客 IP 地址，即使访客未登录。详情见 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages 说明</a>及 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>。本政策页面不包含广告、分析或追踪脚本。</p>
-<h3>后续版本与政策更新</h3>
-<p>后续正式版本若启用 Google Play 购买，可能接收购买收据、产品和购买状态、签名及购买 token，用于本机签名验证、解锁权益和向 Google Play 确认购买。付款信息由 Google Play 处理。本轮封测未启用该流程。</p>
+<h3>购买流程与政策更新</h3>
+<p>正式发布版本通过 Google Play 计费提供可选的一次性 Pro 解锁。Rulivol 仅接收 Google Play 返回的购买收据、产品与购买状态、RSA 签名及购买 token，用于纯本机签名验证、解锁 Pro 功能及向 Google Play 确认购买。付款信息完全由 Google Play 处理，Rulivol 不收集银行卡信息，也不运行后端计费服务器。Google Play 计费库可能按 Google 服务条款传输标准平台诊断与计费遥测信息。</p>
 <p>数据用途、保留方式、购买功能，或未来服务器与诊断上传发生变化时，本页将发布更新后的政策并注明新的生效日期。你所使用版本附带的政策将说明适用于该版本的数据处理方式。</p>
 </section><footer>Rulivol · Android 13+ · 0.0.1 closed test</footer></main></body></html>
