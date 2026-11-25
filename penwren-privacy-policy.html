@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Privacy policy for Penwren: on-device PDF processing, optional PDF-to-Word conversion, Document AI, user feedback and accountless credentials.">
+<meta name="description" content="Privacy policy for Penwren: on-device PDF processing, optional PDF-to-Word conversion, Document AI, Google Play Billing credits, user feedback and accountless credentials.">
 <meta name="author" content="Cherry Li">
 <title>Penwren · Privacy Policy / 隐私政策</title>
 <style>
@@ -27,7 +27,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <div class="meta">
     <strong>Developer / Data Controller (<span lang="zh-CN">开发者／运营主体</span>):</strong> Cherry Li<br>
     <strong>Privacy &amp; Data Deletion Contact (<span lang="zh-CN">隐私与数据删除联系邮箱</span>):</strong> <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a><br>
-    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-11-18
+    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-11-25
   </div>
   <nav aria-label="Policy language">
     <a href="#english" lang="en">English</a>
@@ -76,6 +76,11 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
           <td>Retained until resolved or you request deletion via <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a></td>
         </tr>
         <tr>
+          <td>Google Play Billing &amp; Credits (Pro subscriptions, one-time credit top-up packs, RTDN events)</td>
+          <td>Payments are processed exclusively by Google Play. Penwren verifies purchase tokens, order IDs, product IDs and Google Play Real-Time Developer Notifications (RTDN) over HTTPS on <code>https://penwren.suyoua.com</code> to grant, renew or revoke entitlements and credits</td>
+          <td>Hashed purchase tokens, order IDs, entitlement status and credit ledger records are retained as needed to maintain active subscriptions, restore purchases across reinstalls, prevent replay abuse and handle refunds/revocations</td>
+        </tr>
+        <tr>
           <td>On-device Google ML Kit Document Scanner &amp; Text Recognition SDK telemetry</td>
           <td>Google ML Kit SDK on-device &amp; Google SDK diagnostics (no document text or images uploaded by Penwren)</td>
           <td>Uses an internal ML Kit installation ID and basic SDK operational metrics per Google’s ML Kit terms</td>
@@ -93,13 +98,16 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <h3>3. Document AI &amp; Content Reporting</h3>
   <p>Document AI transmits only the text you select or extract along with your prompt after you confirm submission. Vault filenames and Vault contents are never attached to automatic diagnostics or feedback forms. You can report inappropriate or inaccurate AI outputs using the in-app <strong>Report content</strong> button, which opens Feedback pre-set to Problem without attaching any Vault files.</p>
 
-  <h3>4. Accountless Architecture &amp; Security</h3>
+  <h3>4. Google Play Billing &amp; Credits</h3>
+  <p>Optional Pro subscriptions and one-time credit top-up packs are billed exclusively through Google Play. Penwren never collects or sees your payment card number or billing address. To unlock Pro features, issue monthly or top-up credits, process renewals/cancellations/refunds via Google Play RTDN, and support Restore Purchases after reinstalling, Penwren’s server stores hashed purchase tokens, Google Play order/product identifiers, entitlement status and credit ledger records tied to your random installation credential.</p>
+
+  <h3>5. Accountless Architecture &amp; Security</h3>
   <p>Penwren does not have user accounts, passwords, advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped ECDSA P-256 hardware/Keystore signing key — never IMEI, MAC addresses or Advertising IDs.</p>
 
-  <h3>5. User Rights, Data Deletion &amp; Contact</h3>
+  <h3>6. User Rights, Data Deletion &amp; Contact</h3>
   <p>Because Penwren has no user accounts, you can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request early deletion of submitted feedback or to raise any privacy question, contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
 
-  <h3>6. Hosting &amp; Policy Updates</h3>
+  <h3>7. Hosting &amp; Policy Updates</h3>
   <p>When you view this page on GitHub Pages, GitHub hosts the static page and may log visitor IP addresses for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This page itself contains no analytics or tracking scripts.</p>
 </section>
 
@@ -144,6 +152,11 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
           <td>保留至问题处理完成或您来信 <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a> 请求删除</td>
         </tr>
         <tr>
+          <td>Google Play 计费与积分权益（Pro 订阅、一次性积分加油包、RTDN 实时通知）</td>
+          <td>支付全程由 Google Play 处理；Penwren 仅通过 HTTPS 在 <code>https://penwren.suyoua.com</code> 验证购买凭据（Purchase Token 哈希）、订单号、商品 ID 及 Google Play 实时开发者通知（RTDN），用于发放、续期、恢复或撤销权益与积分</td>
+          <td>保留与随机会话凭据关联的凭据哈希、订单记录、权益状态与积分账本，用于维持有效订阅、卸载重装后恢复购买、防重复兑换及处理退款／撤销</td>
+        </tr>
+        <tr>
           <td>内置离线 Google ML Kit 扫描与文字识别组件诊断数据</td>
           <td>设备本地执行识别；SDK 本身会记录安装实例 ID 与基础组件遥测（Penwren 不会上传扫描原图或识别文本）</td>
           <td>由 Google ML Kit SDK 按其服务条款处理基础技术指标</td>
@@ -161,13 +174,16 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <h3>三、文档 AI 与内容举报</h3>
   <p>AI 解读仅发送您选定或提取的文字与提问内容，绝不会自动附带保险柜文件名或文档。在任意 AI 回复卡片上，您都可以点击“举报内容”跳转至反馈页报告不当或错误生成结果。</p>
 
-  <h3>四、免账号机制与安全</h3>
+  <h3>四、Google Play 计费与积分权益</h3>
+  <p>可选的 Pro 订阅与一次性积分加油包均通过 Google Play 计费完成，Penwren 不会获取或保存您的银行卡号或账单地址。为核验订单、发放月度或加油包积分、通过 Google Play RTDN 同步自动续订／取消／退款状态，并在卸载重装后支持「恢复购买」，Penwren 服务器会保存与随机安装凭据关联的购买凭据哈希、订单与商品标识、权益状态及积分明细记录。</p>
+
+  <h3>五、免账号机制与安全</h3>
   <p>Penwren 无需注册或登录账号，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。</p>
 
-  <h3>五、数据删除与联系我们</h3>
+  <h3>六、数据删除与联系我们</h3>
   <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除已提交的反馈记录或有任何隐私疑问，请联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
 
-  <h3>六、页面托管说明</h3>
+  <h3>七、页面托管说明</h3>
   <p>本网页托管于 GitHub Pages，访问时 GitHub 可能会基于安全原因记录访问 IP（详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>）。本页面自身不包含任何分析或追踪脚本。</p>
 </section>
 
