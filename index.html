@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="description" content="Privacy policy for Rulivol 0.0.1 closed testing: on-device data, email support and this policy website.">
+<meta name="robots" content="noindex"><meta name="description" content="Privacy policy for Rulivol (app.rulivol): on-device data, Play Billing, email support and this policy website.">
 <meta name="author" content="CherryLI"><title>Rulivol · Privacy Policy / 隐私政策</title>
 <style>
 :root{color-scheme:light dark;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.75;color:#202637;background:#f6f8fc}
@@ -12,13 +12,13 @@ nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px}section{scroll-mar
 footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#536078;font-size:14px}
 @media(prefers-color-scheme:dark){:root{background:#0c1120;color:#e1e7f3}.meta,footer{color:#aebcd4}.meta strong{color:#e1e7f3}a{color:#9dc1ff}aside{background:#332918;border-color:#806432}th{background:#1a253a}th,td,header,footer{border-color:#35415b}}
 </style></head><body><main><header><div class="brand">Rulivol</div><h1>Privacy Policy / <span lang="zh-CN">隐私政策</span></h1>
-<div>0.0.1 closed test / <span lang="zh-CN">封闭测试</span> · app.rulivol</div>
-<div class="meta"><strong>Developer / <span lang="zh-CN">开发者:</span></strong> CherryLI<br><strong>Privacy and support / <span lang="zh-CN">隐私与支持:</span></strong> <a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a><br><strong>Effective date / <span lang="zh-CN">生效日期:</span></strong> 2026-11-21</div>
+<div>app.rulivol · Android 13+</div>
+<div class="meta"><strong>Developer / <span lang="zh-CN">开发者:</span></strong> CherryLI<br><strong>Privacy and support / <span lang="zh-CN">隐私与支持:</span></strong> <a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a><br><strong>Effective date / <span lang="zh-CN">生效日期:</span></strong> 2026-11-29</div>
 <nav aria-label="Policy language"><a href="#english" lang="en">English</a><a href="#chinese" lang="zh-CN">中文</a></nav></header><section lang="en" id="english" aria-labelledby="english-heading">
 <h2 id="english-heading">English</h2>
 <p>Rulivol sets device media volume according to the app in front, time slots and audio output. This policy explains data processing by the app, voluntary email support and this policy website. The developer and support contact are listed at the top of this page.</p>
 <h3>Accessibility and app information</h3>
-<p>After you agree to the disclosure and enable its Accessibility service yourself, Rulivol uses the focused app’s package name, window type and focus state to identify the current app and choose a volume rule. It does not read screen text, passwords, typed content, notifications or messages, take screenshots, or tap or type for you.</p>
+<p>After you agree to the disclosure and enable its Accessibility service yourself, Rulivol reads window types, focus/active states, and the root package names of visible application windows (to identify the single app in front and detect split-screen so it avoids guessing) to choose a volume rule. It does not read screen text, passwords, typed content, notifications or messages, take screenshots, or tap or type for you.</p>
 <p>The app picker queries launcher apps’ names, package names, icons and categories on the device so you can select groups, see app names and use the smart catalog. Rulivol does not upload this information or a complete app list to a server.</p>
 <h3>Local records and their purposes</h3>
 <div class="table" role="region" tabindex="0" aria-label="Local data, purposes and retention"><table><thead><tr>
@@ -27,7 +27,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <tr><td>Groups, app package names, volume levels, time slots, Bluetooth conditions, sleep schedules and other settings</td><td>Apply the rules you configure</td><td>Kept in private app storage until you change or delete them, or clear app data</td></tr>
 <tr><td>Disclosure consent version, master switch and pause state</td><td>Check whether automation may run and show its current state</td><td>Stored on the device; settings exports exclude consent and automation state</td></tr>
 <tr><td>Activity: app package name, time, volume changes and related descriptions</td><td>Show Rulivol actions, including manual takeover, pauses and output changes</td><td>The last 200 entries; you can clear them in Activity</td></tr>
-<tr><td>Manual adjustment samples: app, time, volume, output type, available Bluetooth name and Do Not Disturb state</td><td>Suggest habits, or adopt them if you enable automatic learning</td><td>Up to 30 days and 500 samples; habit suggestions use the last 14 days</td></tr>
+<tr><td>Manual adjustment samples (in apps with active rules): app, time, volume, output type, available Bluetooth name and Do Not Disturb state</td><td>Suggest habits, or adopt them if you enable automatic learning</td><td>Up to 30 days and 500 samples; habit suggestions use the last 14 days</td></tr>
 <tr><td>Daily counts of automatic adjustments, corrections and learning</td><td>Show progress statistics and weekly summaries</td><td>The last 60 local calendar dates, including today</td></tr>
 <tr><td>Recently used Bluetooth device names and when they were seen</td><td>Let you select a device when editing a time slot</td><td>Up to 12 names; no substitute identifier is collected when Android cannot provide a name</td></tr>
 <tr><td>Dismissed-habit markers</td><td>Avoid repeating the same suggestions</td><td>Up to 1,000 local markers; removed when you clear app data or uninstall</td></tr>
@@ -36,7 +36,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <p>If a data file is corrupt or unreadable, a private recovery copy may be kept to avoid overwriting potentially recoverable data. Such copies may contain older records and remain until you clear app storage or uninstall. They are not uploaded or included in a settings export.</p>
 <p>Automatic learning is off by default. Turning it off stops automatic adoption of rules; local habit suggestions may still use your manual adjustments. You can forget a habit or an app’s samples in the Habits screen. This also removes corresponding learned time slots while retaining manually created groups and time slots.</p>
 <h3>Sharing, backups and network access</h3>
-<p>Rulivol has no advertising SDK, third-party tracking or developer analytics uploads. It does not send rules, detected apps, activity, habits or Bluetooth names to a developer server. In production releases, network access is used solely by the Google Play Billing Library to load product pricing, verify/restore one-time Pro purchases and acknowledge orders with Google Play (closed-test <code>beta</code> builds disable purchasing and remove network permissions).</p>
+<p>Rulivol has no advertising SDK, third-party tracking or developer analytics uploads. It does not send rules, detected apps, activity, habits or Bluetooth names to a developer server. In production releases, network access is used only by Google Play libraries: Google Play Billing to load product pricing, verify/restore one-time Pro purchases and acknowledge orders, and Google Play In-App Review when prompting eligible Play-installed users to rate the app (closed-test <code>beta</code> builds disable purchasing/in-app review and remove network permissions).</p>
 <p>App data is excluded from automatic cloud backup and system device transfer. A settings export is written only to your selected location and contains groups, time slots, settings and any app package names or Bluetooth names configured in them. It excludes activity, manual adjustment samples, daily statistics, purchase tokens, consent and automation state. Your chosen file or cloud storage provider may sync the exported file under its own settings. Rulivol cannot delete those exported copies after you uninstall it.</p>
 <p>Import reads a settings file that you choose. After an import, automation and the imported groups remain off; review the settings before enabling them. An imported file does not grant Accessibility consent or turn on the service for you.</p>
 <p>Google Play and Android may process distribution, installation and system diagnostic data under their own terms; see <a href="https://policies.google.com/privacy">Google’s privacy policy</a>. These platform services do not mean that the app uploads the local records described above to Google.</p>
@@ -54,7 +54,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <h2 id="chinese-heading">中文</h2>
 <p>Rulivol 按应用、时段和音频输出设置设备的媒体音量。本政策说明应用内数据处理、自愿发送的支持邮件及本政策网页的数据处理方式。开发者和支持联系方式见本页顶部。</p>
 <h3>无障碍与应用信息</h3>
-<p>在你同意说明并自行开启系统无障碍服务后，Rulivol 使用焦点应用的包名、窗口类型及焦点状态，判断当前应用并匹配音量规则。它不读取屏幕文字、密码、输入内容、通知或消息，不截图，不替你点击或输入。</p>
+<p>在你同意说明并自行开启系统无障碍服务后，Rulivol 会读取窗口类型、焦点/激活状态，以及可见应用窗口的根节点包名（用于确认唯一前台应用并识别分屏，避免误判），以匹配音量规则。它不读取屏幕文字、密码、输入内容、通知或消息，不截图，不替你点击或输入。</p>
 <p>应用选择器在本机查询有桌面启动入口的应用名称、包名、图标和类别，以便选择分组、显示名称及匹配智能目录。Rulivol 不把这些信息或完整应用列表上传到服务器。</p>
 <h3>本地记录与用途</h3>
 <div class="table" role="region" tabindex="0" aria-label="本地数据、用途与保留方式"><table><thead><tr>
@@ -63,7 +63,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <tr><td>分组、应用包名、音量、时段、蓝牙设备条件、作息与其他设置</td><td>执行你配置的规则</td><td>保存在应用私有存储，直到你修改、删除或清除应用数据</td></tr>
 <tr><td>授权说明的同意版本、开关和暂停状态</td><td>检查是否可运行、显示真实状态</td><td>本机保存；导出的设置文件不包含授权或自动化运行状态</td></tr>
 <tr><td>动态：应用包名、时间、音量变化和相关说明</td><td>展示 Rulivol 的操作，包括手动接管、暂停和输出切换</td><td>最近 200 条，可在动态页清除</td></tr>
-<tr><td>手动调整样本：应用、时间、音量、输出类型、可获得的蓝牙名称和勿扰状态</td><td>生成习惯建议，或在你开启自动学习后采纳习惯</td><td>最多 30 天、500 条；计算习惯使用最近 14 天</td></tr>
+<tr><td>手动调整样本（已有生效规则的应用中）：应用、时间、音量、输出类型、可获得的蓝牙名称和勿扰状态</td><td>生成习惯建议，或在你开启自动学习后采纳习惯</td><td>最多 30 天、500 条；计算习惯使用最近 14 天</td></tr>
 <tr><td>每日自动调整、纠正和学习次数</td><td>默契度与每周小结</td><td>包含当天的最近 60 个本地日期</td></tr>
 <tr><td>最近使用的蓝牙设备名称及见到的时间</td><td>在时段编辑时选择设备</td><td>最多 12 个名称；系统不能提供名称时不补采其他标识</td></tr>
 <tr><td>已忽略的习惯标记</td><td>避免反复提示相同建议</td><td>本机最多 1,000 条；清除应用数据或卸载时删除</td></tr>
@@ -72,7 +72,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <p>文件损坏或无法读取时，原文件可能作为私有的损坏数据恢复副本保留，避免直接覆盖并丢失可恢复内容。这类副本可能包含旧记录，并保留至你清除应用数据或卸载；不上传，也不包含在设置导出中。</p>
 <p>「自动学习」默认关闭。关闭它会停止自动把建议变为规则；本地习惯建议仍可使用手动调整样本。你可以在习惯页忘掉某条习惯或某个应用的记录；对应学来的时段也会删除，手动创建的分组和时段保留。</p>
 <h3>分享、备份与网络</h3>
-<p>Rulivol 没有广告 SDK、第三方追踪或开发者侧分析上报，不向开发者服务器上传规则、应用识别、动态、习惯或蓝牙名称。正式发布版本仅在启用 Google Play 计费时使用网络，用于拉取一次性 Pro 商品价格、恢复已购权益以及向 Google Play 确认订单（封测 <code>beta</code> 构建仍禁用购买并移除网络权限）。</p>
+<p>Rulivol 没有广告 SDK、第三方追踪或开发者侧分析上报，不向开发者服务器上传规则、应用识别、动态、习惯或蓝牙名称。正式发布版本仅由 Google Play 官方库使用网络：Google Play 计费用于拉取一次性 Pro 商品价格、恢复已购权益以及向 Google Play 确认订单，Google Play In-App Review 用于在符合条件且经由 Play 安装的设备上弹出应用内评分（封测 <code>beta</code> 构建禁用购买与应用内评分并移除网络权限）。</p>
 <p>应用数据不参与自动云备份或系统设备迁移。你主动导出的设置文件只写到你选择的位置，包含分组、时段、设置以及其中配置的应用包名和蓝牙名称；不包含动态、手动调整样本、每日统计、购买 token、授权或自动化运行状态。你选用的文件或云存储服务可能按自身设置同步文件。Rulivol 无法在卸载后删除这些导出副本。</p>
 <p>导入只读取你选择的设置文件。导入后自动化和导入的分组保持关闭；请先核对设置，再自行启用。导入文件不会代替你同意无障碍说明或开启系统服务。</p>
 <p>Google Play 或 Android 可能按自身服务条款处理应用分发、安装和系统诊断信息。其处理方式见 <a href="https://policies.google.com/privacy">Google 隐私政策</a>；这不表示 Rulivol 将上述本地记录上传给 Google。</p>
@@ -85,4 +85,4 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
 <h3>购买流程与政策更新</h3>
 <p>正式发布版本通过 Google Play 计费提供可选的一次性 Pro 解锁。Rulivol 仅接收 Google Play 返回的购买收据、产品与购买状态、RSA 签名及购买 token，用于纯本机签名验证、解锁 Pro 功能及向 Google Play 确认购买。付款信息完全由 Google Play 处理，Rulivol 不收集银行卡信息，也不运行后端计费服务器。Google Play 计费库可能按 Google 服务条款传输标准平台诊断与计费遥测信息。</p>
 <p>数据用途、保留方式、购买功能，或未来服务器与诊断上传发生变化时，本页将发布更新后的政策并注明新的生效日期。你所使用版本附带的政策将说明适用于该版本的数据处理方式。</p>
-</section><footer>Rulivol · Android 13+ · 0.0.1 closed test</footer></main></body></html>
+</section><footer>Rulivol · app.rulivol · Android 13+</footer></main></body></html>
