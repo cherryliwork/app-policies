@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penwren 0.2.9 — Foreground service review</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { font-size: 1.5rem; line-height: 1.3; }
+    ul { padding-left: 1.25rem; }
+    li { margin: 0.35rem 0; }
+    video { display: block; width: auto; height: auto; max-width: 100%; max-height: 75vh; margin: 1.25rem 0; background: #111827; border-radius: 8px; }
+    a { text-underline-offset: 0.15em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Penwren 0.2.9 — Foreground service review</h1>
+    <p>Penwren (<code>app.penwren</code>) declares <code>FOREGROUND_SERVICE_DATA_SYNC</code> solely for <code>PipPipelineService</code>, which runs only when the user explicitly taps <strong>Run in background (notify when done)</strong> on a document processing workflow:</p>
+    <ul>
+      <li><strong>Local processing — Other:</strong> Applying tiled watermarks, compressing/resizing PDF pages, offline OCR, or local AES encryption on the device.</li>
+      <li><strong>Local processing — Import, export:</strong> Exporting and saving the processed PDF or editable Word (<code>.docx</code>) result into the user's library.</li>
+      <li><strong>Network processing — Other:</strong> Uploading the user-selected PDF to Penwren's cloud Word conversion service and downloading the generated <code>.docx</code> file.</li>
+    </ul>
+    <p>While Penwren is in the background, Android displays an ongoing progress notification with live step status and a <strong>Cancel</strong> action. When processing finishes or is cancelled, the foreground service stops immediately and posts a completion notification that opens the saved output.</p>
+    <video controls preload="metadata" playsinline width="720" height="1440" aria-label="Foreground service review demonstration for Penwren 0.2.9">
+      <source src="penwren-0.2.9-fgs-review.mp4" type="video/mp4">
+      This browser cannot play the video. Use the download link below.
+    </video>
+    <p>English captions appear below the app screen. This video has no audio track.</p>
+    <p><a href="penwren-0.2.9-fgs-review.mp4" download>Download the MP4</a> · <a href="penwren-privacy-policy.html">Privacy policy</a></p>
+  </main>
+</body>
+</html>
