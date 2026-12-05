@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Privacy policy for Penwren: on-device PDF processing, optional PDF-to-Word conversion, Document AI, Google Play Billing credits, user feedback and accountless credentials.">
+<meta name="description" content="Privacy policy for Penwren: on-device PDF processing, optional PDF-to-Word conversion, Document AI, Google Play Billing credits, optional Google Account sync, user feedback and accountless credentials.">
 <meta name="author" content="Cherry Li">
 <title>Penwren · Privacy Policy / 隐私政策</title>
 <style>
@@ -27,7 +27,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <div class="meta">
     <strong>Developer / Data Controller (<span lang="zh-CN">开发者／运营主体</span>):</strong> Cherry Li<br>
     <strong>Privacy &amp; Data Deletion Contact (<span lang="zh-CN">隐私与数据删除联系邮箱</span>):</strong> <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a><br>
-    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-12-02
+    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-12-05
   </div>
   <nav aria-label="Policy language">
     <a href="#english" lang="en">English</a>
@@ -81,6 +81,11 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
           <td>Hashed purchase tokens, order IDs, entitlement status and credit ledger records are retained as needed to maintain active subscriptions, restore purchases across reinstalls, prevent replay abuse and handle refunds/revocations</td>
         </tr>
         <tr>
+          <td>Optional Google Account Sync (cross-device Pro &amp; credits sync)</td>
+          <td>Only when you tap “Sign in with Google”. Penwren verifies your Google ID token over HTTPS on <code>https://penwren.suyoua.com</code> and stores only a keyed cryptographic hash of your Google account identifier plus a masked email hint (for example, <code>ch***@gmail.com</code>); plaintext email is never stored and documents always stay on-device</td>
+          <td>Retained while account sync is active so you can restore or share Pro entitlements and credits across devices or reinstalls; you can unlink a device at any time in-app or request deletion via <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a></td>
+        </tr>
+        <tr>
           <td>On-device Google ML Kit Document Scanner &amp; Text Recognition SDK telemetry</td>
           <td>Google ML Kit SDK on-device &amp; Google SDK diagnostics (no document text or images uploaded by Penwren)</td>
           <td>Uses an internal ML Kit installation ID and basic SDK operational metrics per Google’s ML Kit terms</td>
@@ -101,11 +106,11 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <h3>4. Google Play Billing &amp; Credits</h3>
   <p>Optional Pro subscriptions and one-time credit top-up packs are billed exclusively through Google Play. Penwren never collects or sees your payment card number or billing address. To unlock Pro features, issue monthly or top-up credits, process renewals/cancellations/refunds via Google Play RTDN, and support Restore Purchases after reinstalling, Penwren’s server stores hashed purchase tokens, Google Play order/product identifiers, entitlement status and credit ledger records tied to your random installation credential.</p>
 
-  <h3>5. Accountless Architecture &amp; Security</h3>
-  <p>Penwren does not have user accounts, passwords, advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped ECDSA P-256 hardware/Keystore signing key — never IMEI, MAC addresses or Advertising IDs.</p>
+  <h3>5. Accountless Architecture, Optional Google Account Sync &amp; Security</h3>
+  <p>Penwren works without creating an account and contains no advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped ECDSA P-256 hardware/Keystore signing key — never IMEI, MAC addresses or Advertising IDs. If you optionally choose <strong>Sign in with Google</strong> to sync your Pro entitlement and credit balance across devices or reinstalls, Penwren verifies your Google ID token and stores only a keyed cryptographic hash of your Google account identifier together with a masked email hint (for example, <code>ch***@gmail.com</code>); your plaintext email address is not stored, and your PDFs and documents always stay strictly on-device.</p>
 
   <h3>6. User Rights, Data Deletion &amp; Contact</h3>
-  <p>Because Penwren has no user accounts, you can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request early deletion of submitted feedback or to raise any privacy question, contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
+  <p>You can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. If you linked a Google account for entitlement sync, you can unlink your device at any time in-app (<strong>Settings &rarr; Pro &amp; Credits &rarr; Unlink this device</strong>). Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request deletion of submitted feedback or Google sync records, or to raise any privacy question, contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
 
   <h3>7. Hosting &amp; Policy Updates</h3>
   <p>When you view this page on GitHub Pages, GitHub hosts the static page and may log visitor IP addresses for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This page itself contains no analytics or tracking scripts.</p>
@@ -157,6 +162,11 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
           <td>保留与随机会话凭据关联的凭据哈希、订单记录、权益状态与积分账本，用于维持有效订阅、卸载重装后恢复购买、防重复兑换及处理退款／撤销</td>
         </tr>
         <tr>
+          <td>可选 Google 账号同步（跨设备同步 Pro 会员与积分）</td>
+          <td>仅在您主动点击“使用 Google 账号绑定”时触发；Penwren 通过 HTTPS 在 <code>https://penwren.suyoua.com</code> 校验 Google ID Token，仅保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），绝不保存明文邮箱，所有文档始终留在设备本地</td>
+          <td>在同步保持期间用于换机、重装及多设备共享 Pro 权益与积分余额；您可随时在应用内退出本机同步，或来信 <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a> 申请删除同步记录</td>
+        </tr>
+        <tr>
           <td>内置离线 Google ML Kit 扫描与文字识别组件诊断数据</td>
           <td>设备本地执行识别；SDK 本身会记录安装实例 ID 与基础组件遥测（Penwren 不会上传扫描原图或识别文本）</td>
           <td>由 Google ML Kit SDK 按其服务条款处理基础技术指标</td>
@@ -177,11 +187,11 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <h3>四、Google Play 计费与积分权益</h3>
   <p>可选的 Pro 订阅与一次性积分加油包均通过 Google Play 计费完成，Penwren 不会获取或保存您的银行卡号或账单地址。为核验订单、发放月度或加油包积分、通过 Google Play RTDN 同步自动续订／取消／退款状态，并在卸载重装后支持「恢复购买」，Penwren 服务器会保存与随机安装凭据关联的购买凭据哈希、订单与商品标识、权益状态及积分明细记录。</p>
 
-  <h3>五、免账号机制与安全</h3>
-  <p>Penwren 无需注册或登录账号，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。</p>
+  <h3>五、免账号机制、可选 Google 账号同步与安全</h3>
+  <p>Penwren 默认无需注册或登录即可使用，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。如果您自愿选择<strong>绑定 Google 账号</strong>以在换机、重装或多设备间同步 Pro 会员与积分余额，Penwren 仅在服务端保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），不保存明文邮箱，您的所有 PDF 与文档始终仅保存在设备本地。</p>
 
   <h3>六、数据删除与联系我们</h3>
-  <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除已提交的反馈记录或有任何隐私疑问，请联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
+  <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；若已绑定 Google 账号同步权益，可随时在应用内（<strong>设置 &rarr; 会员与积分 &rarr; 退出本机同步</strong>）解除本机同步。云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除已提交的反馈或账号同步记录，或有任何隐私疑问，请联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
 
   <h3>七、页面托管说明</h3>
   <p>本网页托管于 GitHub Pages，访问时 GitHub 可能会基于安全原因记录访问 IP（详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>）。本页面自身不包含任何分析或追踪脚本。</p>
