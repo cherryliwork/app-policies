@@ -61,9 +61,9 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
           <td>Files and outputs are retained on Penwren servers for up to <strong>24 hours</strong> for download/recovery and then deleted (or deleted sooner if cancelled/failed); note that Somark OXR retains free-recognition inputs per its own service terms to improve recognition</td>
         </tr>
         <tr>
-          <td>Document AI requests &amp; generated answers</td>
-          <td>Selected document text/excerpt and prompt sent over HTTPS to <code>https://penwren.suyoua.com</code> and routed to configured LLM API providers only when you submit</td>
-          <td>Request inputs are erased once processing finishes, fails or is cancelled; generated answers are kept on Penwren servers for up to <strong>24 hours</strong> for background delivery (and deleted early when cleared)</td>
+          <td>Document AI requests, generated answers &amp; Pip intent routing (<code>/v1/ai/route</code>)</td>
+          <td>Selected document text/excerpt and prompt are sent over HTTPS to <code>https://penwren.suyoua.com</code> only when you submit (using generic file type placeholders instead of real filenames and automatic local redaction of common secret/password patterns). When chatting with Pip and local rules do not match, only your short message, a generic document type placeholder (no real filename or document text), and up to 6 sanitized recent chat turns may be sent to <code>/v1/ai/route</code> to pick the right local tool or cloud action. Requests are routed to configured LLM API providers</td>
+          <td>Request inputs are erased once processing finishes, fails or is cancelled; stateless Pip routing results are cached in memory for up to <strong>10 minutes</strong>; generated answers are kept on Penwren servers for up to <strong>24 hours</strong> for background delivery (and deleted early when cleared)</td>
         </tr>
         <tr>
           <td>Operational &amp; conversion telemetry (status, duration, token/char counts, error codes, random session token hash, Android Keystore ECDSA P-256 public key, hashed IP)</td>
@@ -82,8 +82,8 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
         </tr>
         <tr>
           <td>Optional Google Account Sync (cross-device Pro &amp; credits sync)</td>
-          <td>Only when you tap “Sign in with Google”. Penwren verifies your Google ID token over HTTPS on <code>https://penwren.suyoua.com</code> and stores only a keyed cryptographic hash of your Google account identifier plus a masked email hint (for example, <code>ch***@gmail.com</code>); plaintext email is never stored and documents always stay on-device</td>
-          <td>Retained while account sync is active so you can restore or share Pro entitlements and credits across devices or reinstalls; you can unlink a device at any time in-app or request deletion via <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a></td>
+          <td>Only when you tap “Sign in with Google”. Penwren verifies your Google ID token over HTTPS on <code>https://penwren.suyoua.com</code> and stores only a keyed cryptographic hash of your Google account identifier plus a masked email hint (for example, <code>ch***@gmail.com</code>); plaintext email is never stored. Account sync does not back up or sync your files — PDFs and Vault files remain strictly on-device</td>
+          <td>Retained while account sync is active so you can restore or share Pro entitlements and credits across devices or reinstalls; you can unlink a device or permanently delete your sync account record directly in-app at any time, or request deletion via <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a></td>
         </tr>
         <tr>
           <td>On-device Google ML Kit Document Scanner &amp; Text Recognition SDK telemetry</td>
@@ -95,13 +95,13 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   </div>
 
   <h3>1. On-Device Document Processing &amp; Vault</h3>
-  <p>Picking or viewing a file never uploads it. Camera access (<code>CAMERA</code>) is used exclusively on-device for scanning documents, ID cards, photos and handwritten signatures. Encrypted Vault files are sealed locally using hardware-backed Android Keystore keys when available and never leave your device unless you explicitly share/export them.</p>
+  <p>Picking or viewing a file never uploads it. Camera access (<code>CAMERA</code>) is used exclusively on-device for scanning documents, ID cards, photos and handwritten signatures. Local encrypted Vault files are protected by an independent password (with optional biometric unlock) on your device and never leave your device unless you explicitly share or export them.</p>
 
   <h3>2. PDF to Word Cloud Conversion &amp; Cloud HD OCR</h3>
   <p>Only when you tap <strong>Convert</strong> or confirm <strong>Cloud HD OCR</strong> is your chosen PDF uploaded over TLS/HTTPS to <code>https://penwren.suyoua.com</code>. Under <strong>High-accuracy recognition</strong>, document parsing is handled by Nutrient as a service processor together with AI-assisted OCR proofreading via configured LLM API providers to fix OCR typos and spacing, without using your document to train models. Only when you select <strong>Free recognition</strong> is the document forwarded to the third-party Somark OXR service (without AI proofreading), which uses submitted documents to improve recognition quality.</p>
 
-  <h3>3. Document AI &amp; Content Reporting</h3>
-  <p>Document AI transmits only the text you select or extract along with your prompt after you confirm submission. Vault filenames and Vault contents are never attached to automatic diagnostics or feedback forms. You can report inappropriate or inaccurate AI outputs using the in-app <strong>Report content</strong> button, which opens Feedback pre-set to Problem without attaching any Vault files.</p>
+  <h3>3. Document AI, Pip Intent Routing &amp; Content Reporting</h3>
+  <p>Document AI transmits only the text you select or extract along with your prompt after you confirm submission, using generic file type placeholders instead of real filenames and automatic local redaction of common secret/password patterns. When you chat with Pip and local matching cannot resolve your request, Pip may send your short message, a generic document type placeholder (no real filename or document text), and up to 6 sanitized recent chat turns to <code>/v1/ai/route</code> (cached in memory for up to 10 minutes for stateless turns) to select the right local tool or cloud action. Vault filenames and Vault contents are never attached to automatic diagnostics or feedback forms. You can report inappropriate or inaccurate AI outputs using the in-app <strong>Report content</strong> button, which opens Feedback pre-set to Problem without attaching any Vault files.</p>
 
   <h3>4. Google Play Billing &amp; Credits</h3>
   <p>Optional Pro subscriptions and one-time credit top-up packs are billed exclusively through Google Play. Penwren never collects or sees your payment card number or billing address. To unlock Pro features, issue monthly or top-up credits, process renewals/cancellations/refunds via Google Play RTDN, and support Restore Purchases after reinstalling, Penwren’s server stores hashed purchase tokens, Google Play order/product identifiers, entitlement status and credit ledger records tied to your random installation credential.</p>
@@ -110,7 +110,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <p>Penwren works without creating an account and contains no advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped ECDSA P-256 hardware/Keystore signing key — never IMEI, MAC addresses or Advertising IDs. If you optionally choose <strong>Sign in with Google</strong> to sync your Pro entitlement and credit balance across devices or reinstalls, Penwren verifies your Google ID token and stores only a keyed cryptographic hash of your Google account identifier together with a masked email hint (for example, <code>ch***@gmail.com</code>); your plaintext email address is not stored, and your PDFs and documents always stay strictly on-device.</p>
 
   <h3>6. User Rights, Data Deletion &amp; Contact</h3>
-  <p>You can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. If you linked a Google account for entitlement sync, you can unlink your device at any time in-app (<strong>Settings &rarr; Pro &amp; Credits &rarr; Unlink this device</strong>). Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request deletion of your Google sync record, submitted feedback or other server-side data, see our <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">Account &amp; Data Deletion page</a> or contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
+  <p>You can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. If you linked a Google account for entitlement sync, you can unlink your device (<strong>Settings &rarr; Pro &amp; Credits &rarr; Unlink this device</strong>) or permanently delete your Google sync account record directly in-app (<strong>Settings &rarr; Pro &amp; Credits &rarr; Delete sync account</strong>) at any time. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request deletion of your Google sync record, submitted feedback or other server-side data, see our <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">Account &amp; Data Deletion page</a> or contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
 
   <h3>7. Hosting &amp; Policy Updates</h3>
   <p>When you view this page on GitHub Pages, GitHub hosts the static page and may log visitor IP addresses for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This page itself contains no analytics or tracking scripts.</p>
@@ -142,9 +142,9 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
           <td>服务器文件与结果最多保留 <strong>24 小时</strong>以便下载／恢复，随后自动删除（取消或失败会提前清除）；Somark OXR 会按其条款使用免费识别文档改进识别效果</td>
         </tr>
         <tr>
-          <td>文档 AI 请求与生成回复</td>
-          <td>仅在确认发送后将提取文本与提问通过 HTTPS 发往 <code>https://penwren.suyoua.com</code> 并转交配置的大模型 API 服务商</td>
-          <td>请求输入在任务完成、失败或取消后即行清除；生成结果最多在服务器保留 <strong>24 小时</strong>供后台取回（清除任务即提前删除）</td>
+          <td>文档 AI 请求、生成回复与小P（Pip）意图路由（<code>/v1/ai/route</code>）</td>
+          <td>仅在确认发送后将提取文本与提问通过 HTTPS 发往 <code>https://penwren.suyoua.com</code>（使用通用文件类型占位符替代真实文件名，并在本地自动脱敏常见密码／密钥格式）。向小P发送自由文本且本地规则未命中时，可能仅发送您的简短问题、通用文件类型占位符（不含真实文件名与文档正文）及最多 6 轮脱敏后的近期对话摘要至 <code>/v1/ai/route</code> 以匹配本地工具或云端动作。请求转交所配置的第三方大模型 API 处理</td>
+          <td>请求输入在任务完成、失败或取消后即行清除；无状态小P路由结果仅在内存缓存不超过 <strong>10 分钟</strong>；生成结果最多在服务器保留 <strong>24 小时</strong>供后台取回（清除任务即提前删除）</td>
         </tr>
         <tr>
           <td>运行与转换记录（状态、耗时、字符／token 计数、错误码、随机会话凭据哈希、Android Keystore ECDSA P-256 公钥、IP 哈希）</td>
@@ -163,8 +163,8 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
         </tr>
         <tr>
           <td>可选 Google 账号同步（跨设备同步 Pro 会员与积分）</td>
-          <td>仅在您主动点击“使用 Google 账号绑定”时触发；Penwren 通过 HTTPS 在 <code>https://penwren.suyoua.com</code> 校验 Google ID Token，仅保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），绝不保存明文邮箱，所有文档始终留在设备本地</td>
-          <td>在同步保持期间用于换机、重装及多设备共享 Pro 权益与积分余额；您可随时在应用内退出本机同步，或来信 <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a> 申请删除同步记录</td>
+          <td>仅在您主动点击“使用 Google 账号绑定”时触发；Penwren 通过 HTTPS 在 <code>https://penwren.suyoua.com</code> 校验 Google ID Token，仅保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），绝不保存明文邮箱；账号同步不备份也不上传您的文档，所有 PDF 与保险柜文件始终留在设备本地</td>
+          <td>在同步保持期间用于换机、重装及多设备共享 Pro 权益与积分余额；您可随时在应用内退出本机同步或永久删除服务端同步账号记录，或来信 <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a> 申请删除</td>
         </tr>
         <tr>
           <td>内置离线 Google ML Kit 扫描与文字识别组件诊断数据</td>
@@ -176,13 +176,13 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   </div>
 
   <h3>一、本地处理与加密保险柜</h3>
-  <p>选择或浏览文件不会触发上传。相机权限（<code>CAMERA</code>）仅在本地用于拍照扫描、卡证／证件照制作与签名采集。保险柜文件由系统 Android Keystore 密钥（支持时使用硬件级保护）本地加密保存，除非您主动分享或导出，否则不会离开设备。</p>
+  <p>选择或浏览文件不会触发上传。相机权限（<code>CAMERA</code>）仅在本地用于拍照扫描、卡证／证件照制作与签名采集。本地加密保险柜由独立密码保护（并支持可选生物识别解锁）在设备本地加密保存，除非您主动分享或导出，否则不会离开设备。</p>
 
   <h3>二、PDF 转 Word、云端高精度识别与第三方免费识别</h3>
   <p>仅当您主动点击“开始转换”或确认“云端高精度识别”后，选定文件才会加密上传至 <code>https://penwren.suyoua.com</code>。选择“高精度识别”时，由 Nutrient 作为受托处理方提供文档解析，并结合所配置的第三方大模型 API 进行 AI 辅助错字与排版校对（文档不用于模型训练）；仅当您明确选择“免费识别”后，文档才会被送往第三方 Somark OXR（不经过 AI 校对），并可能被其用于改进识别模型。</p>
 
-  <h3>三、文档 AI 与内容举报</h3>
-  <p>AI 解读仅发送您选定或提取的文字与提问内容，绝不会自动附带保险柜文件名或文档。在任意 AI 回复卡片上，您都可以点击“举报内容”跳转至反馈页报告不当或错误生成结果。</p>
+  <h3>三、文档 AI、小P（Pip）意图路由与内容举报</h3>
+  <p>AI 解读仅在您确认后发送选定或提取的文字与提问内容（使用通用文件类型占位符替代真实文件名，并在本地自动脱敏常见密码／密钥格式），绝不会自动附带保险柜文件名或文档。当您向小P发送自由文本且本地规则未命中时，应用可能仅发送您的简短问题、通用文件类型占位符（不含真实文件名与文档正文）以及最多 6 轮脱敏后的近期对话摘要至 <code>/v1/ai/route</code>（无状态单轮结果内存缓存不超过 10 分钟），用于匹配本地工具或云端动作。在任意 AI 回复卡片上，您都可以点击“举报内容”跳转至反馈页报告不当或错误生成结果。</p>
 
   <h3>四、Google Play 计费与积分权益</h3>
   <p>可选的 Pro 订阅与一次性积分加油包均通过 Google Play 计费完成，Penwren 不会获取或保存您的银行卡号或账单地址。为核验订单、发放月度或加油包积分、通过 Google Play RTDN 同步自动续订／取消／退款状态，并在卸载重装后支持「恢复购买」，Penwren 服务器会保存与随机安装凭据关联的购买凭据哈希、订单与商品标识、权益状态及积分明细记录。</p>
@@ -191,7 +191,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <p>Penwren 默认无需注册或登录即可使用，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。如果您自愿选择<strong>绑定 Google 账号</strong>以在换机、重装或多设备间同步 Pro 会员与积分余额，Penwren 仅在服务端保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），不保存明文邮箱，您的所有 PDF 与文档始终仅保存在设备本地。</p>
 
   <h3>六、数据删除与联系我们</h3>
-  <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；若已绑定 Google 账号同步权益，可随时在应用内（<strong>设置 &rarr; 会员与积分 &rarr; 退出本机同步</strong>）解除本机同步。云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除 Google 同步账号、已提交的反馈或其他服务端记录，请查看 <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">账号与数据删除说明页</a>，或联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
+  <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；若已绑定 Google 账号同步权益，可随时在应用内退出本机同步（<strong>设置 &rarr; 会员与积分 &rarr; 退出本机同步</strong>）或永久删除服务端同步账号记录（<strong>设置 &rarr; 会员与积分 &rarr; 删除同步账号</strong>）。云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除 Google 同步账号、已提交的反馈或其他服务端记录，请查看 <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">账号与数据删除说明页</a>，或联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
 
   <h3>七、页面托管说明</h3>
   <p>本网页托管于 GitHub Pages，访问时 GitHub 可能会基于安全原因记录访问 IP（详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>）。本页面自身不包含任何分析或追踪脚本。</p>
