@@ -27,7 +27,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <div class="meta">
     <strong>Developer / Data Controller (<span lang="zh-CN">开发者／运营主体</span>):</strong> Cherry Li<br>
     <strong>Privacy &amp; Data Deletion Contact (<span lang="zh-CN">隐私与数据删除联系邮箱</span>):</strong> <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a><br>
-    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-12-05
+    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-12-09
   </div>
   <nav aria-label="Policy language">
     <a href="#english" lang="en">English</a>
@@ -53,7 +53,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
         <tr>
           <td>PDF reading, document scan, offline flatten/refresh, reflow, editing, compression, merge/split, text-to-PDF, card/ID print, ID photos, signatures, local reminders, Vault AES-GCM encrypted files</td>
           <td>Strictly on-device (no upload on file open or save; ID photo background removal downloads a one-time ~16 MB on-device cutout model on first use without uploading photos)</td>
-          <td>Stays in private app storage until you delete it, clear app storage, or uninstall; optional Android backup excludes encrypted Vault files, keys, UI/reminder prefs and cached credentials</td>
+          <td>Files inside Penwren’s private app storage (including in-app PDFs, drafts and encrypted Vault files) are deleted immediately when you remove them in-app, clear app storage, or uninstall Penwren. Copies or backups you explicitly saved or exported to system Downloads, Photos, or other shared folders remain in those folders after uninstall until you delete them in your device’s Files or Photos app. Optional Android backup excludes encrypted Vault files, keys, UI/reminder prefs and cached credentials</td>
         </tr>
         <tr>
           <td>PDF to Word conversion &amp; Cloud HD OCR (selected PDF, page, photo, or region and generated .docx)</td>
@@ -110,7 +110,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <p>Penwren works without creating an account and contains no advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped Android Keystore ECDSA P-256 signing key — never IMEI, MAC addresses or Advertising IDs. If you optionally choose <strong>Sign in with Google</strong> to sync your Pro entitlement and credit balance across devices or reinstalls, Penwren verifies your Google ID token and stores only a keyed cryptographic hash of your Google account identifier together with a masked email hint (for example, <code>ch***@gmail.com</code>); your plaintext email address is not stored. Account sync does not back up or sync your files — PDFs and Vault files remain on your device, and cloud features only transmit content when you explicitly trigger them.</p>
 
   <h3>6. User Rights, Data Deletion &amp; Contact</h3>
-  <p>You can clear local documents, drafts, credentials and AI history at any time in Android app storage settings or by uninstalling. If you linked a Google account for entitlement sync, you can unlink your device (<strong>Settings &rarr; Pro &amp; Credits &rarr; Unlink this device</strong>) or permanently delete your Google sync account record directly in-app (<strong>Settings &rarr; Pro &amp; Credits &rarr; Delete sync account</strong>) at any time. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request deletion of your Google sync record, submitted feedback or other server-side data, see our <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">Account &amp; Data Deletion page</a> or contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
+  <p>You can clear in-app documents, drafts, encrypted Vault files, credentials and AI history stored in Penwren’s private app storage at any time in Android app storage settings or by uninstalling Penwren (any copies or Vault backups you previously saved or exported to Downloads, Photos, or other shared folders remain in those user-chosen folders after uninstall and can be deleted manually in your device’s Files or Photos app). If you linked a Google account for entitlement sync, you can unlink your device (<strong>Settings &rarr; Pro &amp; Credits &rarr; Unlink this device</strong>) or permanently delete your Google sync account record directly in-app (<strong>Settings &rarr; Pro &amp; Credits &rarr; Delete sync account</strong>) at any time. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request deletion of your Google sync record, submitted feedback or other server-side data, see our <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">Account &amp; Data Deletion page</a> or contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
 
   <h3>7. Hosting &amp; Policy Updates</h3>
   <p>When you view this page on GitHub Pages, GitHub hosts the static page and may log visitor IP addresses for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This page itself contains no analytics or tracking scripts.</p>
@@ -134,7 +134,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
         <tr>
           <td>PDF 阅读、文档扫描、离线展平／翻新、内容重排、PDF 编辑、压缩、合并与拆分、文字转 PDF、卡证打印、证件照、手写签名、本地提醒及加密保险柜</td>
           <td>仅在手机本地处理（打开或保存文件均不上传；证件照首次换底需下载约 16 MB 本地抠图模型，照片本身不上传）</td>
-          <td>保留在应用私有目录，直到您主动删除、清除应用存储或卸载；系统备份排除保险柜密钥、文件及缓存凭据</td>
+          <td>保存在应用私有目录内的文档、草稿及加密保险柜文件，在您于应用内删除、清除应用存储或卸载 Penwren 时即被立即清除；您曾通过“保存到手机／另存为／导出副本／备份导出”保存到系统“下载”、系统相册或其他公共文件夹的外部副本与备份文件在卸载后仍保留在原目录，需在系统文件或相册应用中手动删除。系统备份排除保险柜密钥、文件及缓存凭据</td>
         </tr>
         <tr>
           <td>PDF 转 Word 与云端高精度识别（所选 PDF、页面、照片或选区及生成的 .docx）</td>
@@ -191,7 +191,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <p>Penwren 默认无需注册或登录即可使用，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。如果您自愿选择<strong>绑定 Google 账号</strong>以在换机、重装或多设备间同步 Pro 会员与积分余额，Penwren 仅在服务端保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），不保存明文邮箱；账号同步不备份也不上传您的文档，所有 PDF 与保险柜文件均留在设备本地，仅在您主动触发云端功能时按次传输对应内容。</p>
 
   <h3>六、数据删除与联系我们</h3>
-  <p>您可随时在系统“清除存储”或卸载应用以移除全部本地文件与凭据；若已绑定 Google 账号同步权益，可随时在应用内退出本机同步（<strong>设置 &rarr; 会员与积分 &rarr; 退出本机同步</strong>）或永久删除服务端同步账号记录（<strong>设置 &rarr; 会员与积分 &rarr; 删除同步账号</strong>）。云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除 Google 同步账号、已提交的反馈或其他服务端记录，请查看 <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">账号与数据删除说明页</a>，或联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
+  <p>您可随时在系统“清除存储”或卸载应用，以立即移除保存在应用私有目录内的本地文档、草稿、加密保险柜文件与凭据（此前主动另存为或导出到系统“下载”、相册或其他自选目录的外部副本与备份文件不会随卸载自动删除，可在系统文件或相册应用中手动清理）；若已绑定 Google 账号同步权益，可随时在应用内退出本机同步（<strong>设置 &rarr; 会员与积分 &rarr; 退出本机同步</strong>）或永久删除服务端同步账号记录（<strong>设置 &rarr; 会员与积分 &rarr; 删除同步账号</strong>）。云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除 Google 同步账号、已提交的反馈或其他服务端记录，请查看 <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">账号与数据删除说明页</a>，或联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
 
   <h3>七、页面托管说明</h3>
   <p>本网页托管于 GitHub Pages，访问时 GitHub 可能会基于安全原因记录访问 IP（详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>）。本页面自身不包含任何分析或追踪脚本。</p>
