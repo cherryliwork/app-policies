@@ -41,21 +41,21 @@ footer { margin-top:1.5rem; color:var(--muted); font-size:.875rem; }
 <header><span class="brand">Clipsway · CherryLi</span><nav aria-label="Policy language"><a href="#english" lang="en">English</a><a href="#chinese" lang="zh-CN">简体中文</a></nav></header>
 <main><section class="language" id="english" lang="en">
 <h1>Privacy Policy for Clipsway / 随贴 / 隨貼</h1>
-<p>Effective date: <strong>11 December 2026</strong></p>
+<p>Effective date: <strong>21 December 2026</strong></p>
 <h2>Provider and contact</h2>
 <p>Clipsway is provided by <strong>CherryLi</strong>.</p>
 <ul>
 <li>Privacy contact: <strong><a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a></strong></li>
 <li>Public policy URL: <a href="https://cherryliwork.github.io/app-policies/clipsway/privacy/">https://cherryliwork.github.io/app-policies/clipsway/privacy/</a></li>
-<li>Application: Android <strong>com.clipsway.app</strong>, standard and closed-test editions, version <strong>0.1.0</strong> (and related 0.1.x / 1.0.x builds)</li>
+<li>Application: Android <strong>com.clipsway.app</strong>, standard and closed-test editions, version <strong>0.2.0</strong> (and related 0.2.x / 1.0.x builds)</li>
 </ul>
 <h2>Closed-test edition</h2>
 <p>Builds configured as the closed-test edition provide Pro features free to every user of that build. No purchase, subscription or trial activation is required. This access belongs to the test build; it is not a permanent purchase and does not grant Pro in a later standard edition.</p>
 <p>The closed-test edition does not initialize Google Play Billing or read/write local trial and purchase-receipt storage. Previously stored trial and purchase information is left unchanged. The trial, purchase and automatic Billing-diagnostic behavior described below applies to standard builds, not to this closed-test mode. Network permissions and bundled libraries may still be present; this is not a claim that the APK has no network permissions.</p>
 <p>All local-history handling, Shizuku and Accessibility disclosures, separate consent, notification requirements and Stop controls remain unchanged. Free Pro does not enable recording or the toolbar, or grant system permissions.</p>
 <h2>Local information and purpose</h2>
-<p>Clipsway is a local clipboard history and text/image input utility. It stores text clips (up to 1 MB each) and image clips (up to 20 MB each, along with local thumbnails), optional titles, creation/use times, favorites and categories (ordinary or Vault/password). A content digest, bounded search prefix and link indicator support deduplication and local search.</p>
-<p>You may create text clips, pick images, share selected text or images to Clipsway, or import a backup through the system file picker. It does not automatically read another app&#x27;s private storage.</p>
+<p>Clipsway is a local clipboard history and text/image input utility. It stores text clips (up to 1 MB each) and image clips (up to 20 MB each, along with local thumbnails), optional titles, creation/use times, favorites and categories (ordinary or Vault/password). A content digest, bounded search prefix and link indicator support deduplication and local search. For saved images, Clipsway uses a bundled on-device offline text recognizer (ML Kit Chinese &amp; Latin) and a local ZXing QR-code decoder to extract searchable text and QR payloads entirely on your device without uploading images to any server; you can also generate air-gapped offline QR codes locally on screen (with system screenshot protection applied when displaying a Vault record).</p>
+<p>You may create text clips, use the Quick Settings note tile or optional Home screen widget (which displays only non-Vault text clips), pick images, share selected text or multiple images to Clipsway (with optional local stripping of promotional share clutter and tracking URL parameters), or import a backup through the system file picker. It does not automatically read another app&#x27;s private storage.</p>
 <p>Local settings include language, appearance theme and mode, history capacity, Vault screen-lock requirement, recording preferences, and toolbar preferences. Toolbar preferences include blocked application package names and up to 64 per-application remembered overlay positions.</p>
 <h2>Standard edition: trial and Google Play purchases</h2>
 <p>The app is free to download. A locally managed 7-day Pro trial starts on the first app launch for this installation. It does not automatically charge you or become a subscription. Trial timing, the last observed device time and boot/elapsed-time checkpoints are stored privately on the device. Clearing app data or reinstalling can reset this local trial; it is not an account-based, first-ever-download eligibility service.</p>
@@ -70,9 +70,9 @@ footer { margin-top:1.5rem; color:var(--muted); font-size:.875rem; }
 <p>Recording is global: toolbar block lists do not limit it. It pauses immediately while locked and does not recover missed content. The Connection page shows recording status, provides a Stop control, and offers an optional one-tap capture self-test. If you enable automatic restore after reboot/update, Clipsway attempts to resume your saved enabled choice once Shizuku and existing authorization are ready. Stop clears the saved enabled choice, not existing records.</p>
 <h2>Optional Accessibility toolbar</h2>
 <p>The toolbar requires a separate disclosure and explicit consent. It is an input utility, not an accessibility tool primarily designed for people with disabilities.</p>
-<p>It accesses the current application package, window/keyboard positions and editor state/position to show the toolbar and verify actions you tap. Typing events collapse the smart bar into a compact dot; typed text is never collected or saved. Select all checks the current text length. When text is selected, the button becomes Copy and asks the editor to copy the selection without Clipsway reading the selected text. On Android 13+, the Accessibility InputMethod session validates the target and dispatches user-tapped paste, select all, copy, undo or redo.</p>
-<p>It does not monitor or read the system clipboard or automatically save text-field content. It displays ordinary records already saved locally; Vault (password-category) records are strictly excluded from both the floating history panel and the latest-clip quick-paste preview. Pasting writes your chosen record to the Android clipboard and requests paste or text commit in the destination editor.</p>
-<p>The toolbar, menu, history grid and word picker never take input focus. Only the separate saved-record editor you open takes focus; it edits that saved local record, not another app&#x27;s text. The toolbar hides automatically for detected password fields and a locked screen. Disabling the toolbar does not stop Shizuku recording.</p>
+<p>It accesses the current application package, window/keyboard positions and non-password editor state/position to show the toolbar or user-pinned reference sticky notes and execute actions you tap. Typing events collapse the smart bar into a compact dot; in non-password editable fields (while IME composition is inactive), Clipsway checks only a short character tail immediately before the cursor in volatile memory—never logged, stored or transmitted—solely to match your local <code>;shortcode</code> templates and trailing <code>=</code> inline math expressions. Select all checks the current text length. When text is selected in a non-password field and you explicitly tap Copy or the ✨ Selection Tools button, Clipsway processes that active selection locally to copy/save it or apply your chosen in-place formatting/conversion. On Android 13+, the Accessibility InputMethod session validates the target and dispatches user-tapped paste, text replacement, select all, copy, undo or redo.</p>
+<p>It does not monitor or read the system clipboard in the background or automatically save typed text-field content. It displays ordinary records already saved locally; Vault (password-category) records are strictly excluded from the floating history panel, quick-paste preview, <code>;shortcode</code> triggers and Pin-on-Top reference sticky notes. Pasting writes your chosen record to the Android clipboard or commits the expanded template/result in the destination editor.</p>
+<p>The toolbar, menu, history grid, word picker and Pin-on-Top reference sticky notes never take input focus. Only the separate saved-record editor or template-parameter fill card you explicitly open takes focus, returning focus immediately when closed. The toolbar hides automatically for detected password fields and a locked screen. Disabling the toolbar does not stop Shizuku recording.</p>
 <h2>Storage and security limits</h2>
 <p>Clipsway has no developer-operated history upload, cloud synchronization, advertising, or developer analytics/crash-reporting service. Clipboard history, images and app settings are stored locally in app-private storage and are not automatically transmitted to a developer server.</p>
 <p>You can enable optional device screen-lock verification (PIN, pattern, password or biometrics via Android&#x27;s system credential prompt) to guard viewing the Vault tab, turning off Vault verification, and exporting Vault clips. Devices without a configured system screen lock cannot enforce this check and display an in-app warning. The underlying local SQLite database and image files are stored in app-private storage without additional database-level encryption; the Vault category separates display, toolbar visibility and export inclusion, and is not a replacement for a dedicated encrypted password manager.</p>
@@ -94,21 +94,21 @@ footer { margin-top:1.5rem; color:var(--muted); font-size:.875rem; }
 </section>
 <section class="language" id="chinese" lang="zh-CN">
 <h1>Clipsway / 随贴 / 隨貼 隐私政策</h1>
-<p>生效日期：<strong>2026 年 12 月 11 日</strong></p>
+<p>生效日期：<strong>2026 年 12 月 21 日</strong></p>
 <h2>开发者与联系渠道</h2>
 <p>随贴由 <strong>CherryLi</strong> 提供。</p>
 <ul>
 <li>隐私联系邮箱：<strong><a href="mailto:cherryli@suyoua.com">cherryli@suyoua.com</a></strong></li>
 <li>公开政策地址：<a href="https://cherryliwork.github.io/app-policies/clipsway/privacy/">https://cherryliwork.github.io/app-policies/clipsway/privacy/</a></li>
-<li>适用应用：Android <strong>com.clipsway.app</strong>，版本 <strong>0.1.0</strong>（及相关 0.1.x / 1.0.x 版本）的常规构建与内测构建</li>
+<li>适用应用：Android <strong>com.clipsway.app</strong>，版本 <strong>0.2.0</strong>（及相关 0.2.x / 1.0.x 版本）的常规构建与内测构建</li>
 </ul>
 <h2>内测版本</h2>
 <p>配置为内测版的构建向该版本的每位用户免费开放 Pro 权益，无需购买、订阅或激活试用。该权限仅属于内测版本，不是永久购买，也不授予后续常规版的 Pro 权益。</p>
 <p>内测版不初始化 Google Play Billing，也不读取或写入本地试用及购买回执存储。此前保存的试用和购买信息保持不变。下文的试用、购买及自动支付诊断行为适用于常规构建，不适用于此内测模式。安装包仍可能包含网络权限和相关依赖，不能因此理解为安装包没有网络权限。</p>
 <p>本地历史处理、Shizuku 与无障碍披露、独立同意、通知要求和停止控制均不变。免费 Pro 不会自动开启收录或浮条，也不会授予系统权限。</p>
 <h2>本地处理的信息与用途</h2>
-<p>随贴是一款本地剪贴板历史与图文输入工具。它在本机保存文字记录（单条上限 1 MB）与图片记录（单张上限 20 MB，含本地缩略图）、可选标题、创建与使用时间、收藏状态及分类（普通或私密）。内容摘要、有界搜索前缀与链接标记用于去重、本地检索与展示。</p>
-<p>您可以新建文字、选取图片、将其他应用的文字或图片分享到随贴，或通过系统文件选择器导入备份。应用不会自动读取其他应用的私有存储。</p>
+<p>随贴是一款本地剪贴板历史与跨应用图文输入工作台工具。它在本机保存文字记录（单条上限 1 MB）与图片记录（单张上限 20 MB，含本地缩略图）、可选标题、创建与使用时间、收藏状态及分类（普通或私密）。内容摘要、有界搜索前缀与链接标记用于去重、本地检索与展示。对于保存的图片，随贴使用安装包内置的本机离线文字识别模型（ML Kit 中英双语）与本地 ZXing 二维码解码器提取可检索文字和二维码内容，全程 100% 在设备本地离线完成，绝不上传任何图片或识别文本；您还可以在本机离线生成分页二维码以便面对面扫码闪传（展示私密记录二维码时自动启用系统防截屏保护）。</p>
+<p>您可以新建文字、使用下拉快捷速记磁贴或可选桌面小组件（仅展示非私密的公开文字记录）、选取图片、将其他应用的选中文本或多张图片分享到随贴（支持本地离线剥离分享口令与追踪链接参数），或通过系统文件选择器导入备份。应用不会自动读取其他应用的私有存储。</p>
 <p>本地设置包括语言、主题外观与明暗模式、普通历史上限、私密分组锁屏验证开关、自动收录偏好以及浮条偏好。浮条偏好包含已屏蔽的应用包名和最多 64 个应用的专属悬浮位置。</p>
 <h2>常规版的试用与 Google Play 购买</h2>
 <p>应用可免费下载，本次安装首次启动时开始本地管理的 7 天 Pro 试用。试用不会自动扣费，也不会转为订阅。试用时间、上次记录的设备时间、开机次数与单调计时检查点保存在应用私有的本地存储中。清除应用数据或重新安装可能重置本地试用。</p>
@@ -122,9 +122,9 @@ footer { margin-top:1.5rem; color:var(--muted); font-size:.875rem; }
 <p>收录作用于全局剪贴板，不受浮条应用屏蔽名单限制；锁屏后立即暂停且不补录。连接页展示当前状态、提供停止按钮及可选的一键收录自检。若开启重启/更新后自动恢复，系统在 Shizuku 与既有授权就绪后尝试恢复您的开启选择；点击停止会清除该选择，不删除已有记录。</p>
 <h2>可选的无障碍浮条</h2>
 <p>浮条需要单独披露并取得明确同意。它是输入辅助工具，不是主要面向残障人士设计的无障碍辅助工具。</p>
-<p>浮条访问当前应用包名、窗口与键盘位置、编辑器状态以定位显示并执行您点击的操作。输入文字时智能浮条自动退避为小圆点，绝不收集或保存您的打字内容。全选与复制仅依据选区状态请求编辑器操作，不读取选中文本。Android 13 及以上通过无障碍 InputMethod 会话校验目标并执行您点击的粘贴、全选、复制、撤销或重做。</p>
-<p>浮条不监听或读取系统剪贴板，也不会自动保存输入框内容。它仅展示本地普通记录，<strong>私密分组记录在浮条历史面板与最新剪贴预览中均被严格排除</strong>。粘贴时将所选记录写入系统剪贴板并向目标输入框发起粘贴或文本提交。</p>
-<p>浮条、菜单、历史网格与分词面板绝不抢占输入焦点；仅在您主动打开独立记录编辑器时获取焦点以编辑本地记录。检测到密码输入框或锁屏时浮条自动隐藏；停用浮条不会停止 Shizuku 收录。</p>
+<p>浮条访问当前应用包名、窗口与键盘位置、非密码编辑器状态以定位显示浮条或您主动置顶的「对照贴纸」，并执行您点击的操作。连续输入文字时智能浮条自动退避为小圆点；在非密码输入框（且非输入法拼音组合态）下，浮条仅在瞬态内存中比对光标前的一小段尾部字符以匹配您本地设定的 <code>;短码</code> 模板与 <code>=</code> 行内速算公式，<strong>绝不记录、落盘保存或上传您的打字过程</strong>。当您在非密码框选中文本并主动点击「复制」或 ✨ 选区工具时，随贴仅在本地处理该当前选区以完成复制归档或原地格式/编码转换。Android 13 及以上通过无障碍 InputMethod 会话校验目标并执行您点击的粘贴、原地替换、全选、复制、撤销或重做。</p>
+<p>浮条不在后台监听或静默读取系统剪贴板，也不会自动保存输入框打字内容。它仅展示本地普通记录，<strong>私密分组记录在浮条历史面板、最新剪贴预览、<code>;短码</code> 展开以及悬浮置顶「对照贴纸」中均被严格排除</strong>。粘贴时将所选记录写入系统剪贴板或向目标输入框提交展开后的文本。</p>
+<p>浮条、菜单、历史网格、分词面板与悬浮「对照贴纸」均保持非聚焦状态，绝不抢占输入焦点；仅在您主动打开独立记录编辑器或带参数模板填空卡时临时获取焦点，关闭后立即归还焦点。检测到密码输入框或锁屏时浮条自动隐藏；停用浮条不会停止 Shizuku 收录。</p>
 <h2>存储与安全限制</h2>
 <p>随贴没有开发者运营的历史上传、云同步、广告或开发者分析/崩溃上报服务。剪贴板历史、图片与设置全部保存在本机应用私有目录中，不会自动上传到开发者服务器。</p>
 <p>您可以在偏好设置中开启可选的系统锁屏凭据验证（PIN、图案、密码或生物识别），用于保护进入私密分组、关闭私密保护以及导出包含私密分组的备份。若设备未设置系统锁屏密码，应用会明确提示保护暂未生效。底层本地数据库与图片文件仍以明文形式存放在应用私有存储中（未提供额外数据库级加密）；私密分组用于界面、浮条与默认导出隔离，不能替代专用加密密码管理器。</p>
