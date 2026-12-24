@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Privacy policy for Penwren: on-device PDF processing, optional PDF-to-Word conversion, Document AI, Google Play Billing credits, optional Google Account sync, user feedback and accountless credentials.">
+<meta name="description" content="Privacy policy for Penwren: on-device PDF processing and watermark removal, optional PDF-to-Word conversion, Document AI, Google Play Billing credits, optional Google Account sync, user feedback and accountless credentials.">
 <meta name="author" content="Cherry Li">
 <title>Penwren · Privacy Policy / 隐私政策</title>
 <style>
@@ -27,7 +27,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <div class="meta">
     <strong>Developer / Data Controller (<span lang="zh-CN">开发者／运营主体</span>):</strong> Cherry Li<br>
     <strong>Privacy &amp; Data Deletion Contact (<span lang="zh-CN">隐私与数据删除联系邮箱</span>):</strong> <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a><br>
-    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-12-09
+    <strong>Effective Date (<span lang="zh-CN">生效日期</span>):</strong> 2026-12-24
   </div>
   <nav aria-label="Policy language">
     <a href="#english" lang="en">English</a>
@@ -51,7 +51,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
       </thead>
       <tbody>
         <tr>
-          <td>PDF reading, document scan, offline flatten/refresh, reflow, editing, compression, merge/split, text-to-PDF, card/ID print, ID photos, signatures, local reminders, Vault AES-GCM encrypted files</td>
+          <td>PDF reading, document scan, offline flatten/refresh, reflow, editing, compression, merge/split, watermarking &amp; watermark removal, text-to-PDF, card/ID print, ID photos, signatures, local reminders, Vault AES-GCM encrypted files</td>
           <td>Strictly on-device (no upload on file open or save; ID photo background removal downloads a one-time ~16 MB on-device cutout model on first use without uploading photos)</td>
           <td>Files inside Penwren’s private app storage (including in-app PDFs, drafts and encrypted Vault files) are deleted immediately when you remove them in-app, clear app storage, or uninstall Penwren. Copies or backups you explicitly saved or exported to system Downloads, Photos, or other shared folders remain in those folders after uninstall until you delete them in your device’s Files or Photos app. Optional Android backup excludes encrypted Vault files, keys, UI/reminder prefs and cached credentials</td>
         </tr>
@@ -97,22 +97,25 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <h3>1. On-Device Document Processing &amp; Vault</h3>
   <p>Picking or viewing a file never uploads it. Camera access (<code>CAMERA</code>) is used exclusively on-device for scanning documents, ID cards, photos and handwritten signatures. Local encrypted Vault files are protected by an independent password (with optional biometric unlock) on your device and never leave your device unless you explicitly share or export them.</p>
 
-  <h3>2. PDF to Word Cloud Conversion &amp; Cloud HD OCR</h3>
+  <h3>2. Watermark Removal &amp; Copyright Compliance</h3>
+  <p>Penwren’s watermark removal tool (removing separate PDF watermark objects and performing local color-preserving cleanup on faint scan-image watermarks) runs strictly on-device. No files or images are uploaded to Penwren’s servers, and processing creates a new PDF copy without overwriting your original file. <strong>Authorized use only:</strong> you may only use the watermark removal feature on documents to which you own the copyright or have explicit legal authorization to modify (for example, your own documents or drafts). You must not use this feature to remove copyright notices, ownership marks, or watermarks from third-party copyrighted materials without permission, or for any infringing or unlawful purpose. You are solely responsible for verifying that you hold the necessary rights to every file you process and for any legal liability arising from unauthorized use.</p>
+
+  <h3>3. PDF to Word Cloud Conversion &amp; Cloud HD OCR</h3>
   <p>Only when you tap <strong>Convert</strong> or confirm <strong>Cloud HD OCR</strong> is your chosen PDF, page, photo, or region uploaded over TLS/HTTPS to <code>https://penwren.suyoua.com</code> using a generic placeholder filename (without original filenames). Under <strong>High-accuracy recognition</strong>, document parsing is handled by Nutrient as a service processor together with AI-assisted OCR proofreading via configured LLM API providers to fix OCR typos and spacing, without using your document to train models. Only when you select <strong>Free recognition</strong> is the document forwarded to the third-party Somark OXR service (without AI proofreading), which uses submitted documents to improve recognition quality.</p>
 
-  <h3>3. Document AI, Pip Intent Routing &amp; Content Reporting</h3>
+  <h3>4. Document AI, Pip Intent Routing &amp; Content Reporting</h3>
   <p>Document AI transmits only the text you select or extract along with your prompt after you confirm submission, using generic file type placeholders instead of real filenames and automatic local redaction of common secret/password patterns. When you chat with Pip and local matching cannot resolve your request, Pip may send your short message, a generic document type placeholder (no real filename or document text), and up to 6 sanitized recent chat turns to <code>/v1/ai/route</code> (cached in memory for up to 10 minutes for stateless turns) to select the right local tool or cloud action. Vault filenames and Vault contents are never attached to automatic diagnostics or feedback forms. You can report inappropriate or inaccurate AI outputs using the in-app <strong>Report content</strong> button, which opens Feedback pre-set to Problem without attaching any Vault files.</p>
 
-  <h3>4. Google Play Billing &amp; Credits</h3>
+  <h3>5. Google Play Billing &amp; Credits</h3>
   <p>Optional Pro subscriptions and one-time credit top-up packs are billed exclusively through Google Play. Penwren never collects or sees your payment card number or billing address. To unlock Pro features, issue monthly or top-up credits, process renewals/cancellations/refunds via Google Play RTDN, and support Restore Purchases after reinstalling, Penwren’s server stores hashed purchase tokens, Google Play order/product identifiers, entitlement status and credit ledger records tied to your random installation credential.</p>
 
-  <h3>5. Accountless Architecture, Optional Google Account Sync &amp; Security</h3>
+  <h3>6. Accountless Architecture, Optional Google Account Sync &amp; Security</h3>
   <p>Penwren works without creating an account and contains no advertising SDKs or third-party tracking analytics. Abuse prevention uses a randomly generated installation session token and an app-scoped Android Keystore ECDSA P-256 signing key — never IMEI, MAC addresses or Advertising IDs. If you optionally choose <strong>Sign in with Google</strong> to sync your Pro entitlement and credit balance across devices or reinstalls, Penwren verifies your Google ID token and stores only a keyed cryptographic hash of your Google account identifier together with a masked email hint (for example, <code>ch***@gmail.com</code>); your plaintext email address is not stored. Account sync does not back up or sync your files — PDFs and Vault files remain on your device, and cloud features only transmit content when you explicitly trigger them.</p>
 
-  <h3>6. User Rights, Data Deletion &amp; Contact</h3>
+  <h3>7. User Rights, Data Deletion &amp; Contact</h3>
   <p>You can clear in-app documents, drafts, encrypted Vault files, credentials and AI history stored in Penwren’s private app storage at any time in Android app storage settings or by uninstalling Penwren (any copies or Vault backups you previously saved or exported to Downloads, Photos, or other shared folders remain in those user-chosen folders after uninstall and can be deleted manually in your device’s Files or Photos app). If you linked a Google account for entitlement sync, you can unlink your device (<strong>Settings &rarr; Pro &amp; Credits &rarr; Unlink this device</strong>) or permanently delete your Google sync account record directly in-app (<strong>Settings &rarr; Pro &amp; Credits &rarr; Delete sync account</strong>) at any time. Temporary server-side conversion jobs and AI answers expire automatically within 24 hours and can be cancelled in-app. To request deletion of your Google sync record, submitted feedback or other server-side data, see our <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">Account &amp; Data Deletion page</a> or contact <strong>Cherry Li</strong> at <a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>.</p>
 
-  <h3>7. Hosting &amp; Policy Updates</h3>
+  <h3>8. Hosting &amp; Policy Updates</h3>
   <p>When you view this page on GitHub Pages, GitHub hosts the static page and may log visitor IP addresses for security under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. This page itself contains no analytics or tracking scripts.</p>
 </section>
 
@@ -132,7 +135,7 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
       </thead>
       <tbody>
         <tr>
-          <td>PDF 阅读、文档扫描、离线展平／翻新、内容重排、PDF 编辑、压缩、合并与拆分、文字转 PDF、卡证打印、证件照、手写签名、本地提醒及加密保险柜</td>
+          <td>PDF 阅读、文档扫描、离线展平／翻新、内容重排、PDF 编辑、压缩、合并与拆分、添加与去除水印、文字转 PDF、卡证打印、证件照、手写签名、本地提醒及加密保险柜</td>
           <td>仅在手机本地处理（打开或保存文件均不上传；证件照首次换底需下载约 16 MB 本地抠图模型，照片本身不上传）</td>
           <td>保存在应用私有目录内的文档、草稿及加密保险柜文件，在您于应用内删除、清除应用存储或卸载 Penwren 时即被立即清除；您曾通过“保存到手机／另存为／导出副本／备份导出”保存到系统“下载”、系统相册或其他公共文件夹的外部副本与备份文件在卸载后仍保留在原目录，需在系统文件或相册应用中手动删除。系统备份排除保险柜密钥、文件及缓存凭据</td>
         </tr>
@@ -178,22 +181,25 @@ footer{border-top:1px solid #c9d1e3;margin-top:48px;padding-top:20px;color:#5360
   <h3>一、本地处理与加密保险柜</h3>
   <p>选择或浏览文件不会触发上传。相机权限（<code>CAMERA</code>）仅在本地用于拍照扫描、卡证／证件照制作与签名采集。本地加密保险柜由独立密码保护（并支持可选生物识别解锁）在设备本地加密保存，除非您主动分享或导出，否则不会离开设备。</p>
 
-  <h3>二、PDF 转 Word、云端高精度识别与第三方免费识别</h3>
+  <h3>二、去水印功能与版权声明</h3>
+  <p>Penwren 的去水印功能（移除 PDF 独立水印对象，以及对扫描图片中的浅色低对比度水印进行本地保色淡化）完全在您的设备本地离线运行，不会将任何文件或图像上传至 Penwren 服务器，且仅生成新 PDF 副本，不会覆盖原文件。<strong>仅限合法授权使用：</strong>您只能对自己拥有版权或已获得权利人明确合法授权修改的文件使用去水印功能（例如您本人创作的文件、误加水印的草稿或自有扫描件）。严禁使用本功能去除他人受版权保护的文档、图片或出版物中的版权标识、权属水印或保护标记，亦不得用于任何侵犯第三方知识产权或违反适用法律法规的用途。您须自行确保对所处理的文件享有合法权利，并独立承担因违规使用所产生的一切法律责任。</p>
+
+  <h3>三、PDF 转 Word、云端高精度识别与第三方免费识别</h3>
   <p>仅当您主动点击“开始转换”或确认“云端高精度识别”后，所选 PDF、页面、照片或选区才会使用通用占位文件名（不含原文件名）加密上传至 <code>https://penwren.suyoua.com</code>。选择“高精度识别”时，由 Nutrient 作为受托处理方提供文档解析，并结合所配置的第三方大模型 API 进行 AI 辅助错字与排版校对（文档不用于模型训练）；仅当您明确选择“免费识别”后，文档才会被送往第三方 Somark OXR（不经过 AI 校对），并可能被其用于改进识别模型。</p>
 
-  <h3>三、文档 AI、小P（Pip）意图路由与内容举报</h3>
+  <h3>四、文档 AI、小P（Pip）意图路由与内容举报</h3>
   <p>AI 解读仅在您确认后发送选定或提取的文字与提问内容（使用通用文件类型占位符替代真实文件名，并在本地自动脱敏常见密码／密钥格式），绝不会自动附带保险柜文件名或文档。当您向小P发送自由文本且本地规则未命中时，应用可能仅发送您的简短问题、通用文件类型占位符（不含真实文件名与文档正文）以及最多 6 轮脱敏后的近期对话摘要至 <code>/v1/ai/route</code>（无状态单轮结果内存缓存不超过 10 分钟），用于匹配本地工具或云端动作。在任意 AI 回复卡片上，您都可以点击“举报内容”跳转至反馈页报告不当或错误生成结果。</p>
 
-  <h3>四、Google Play 计费与积分权益</h3>
+  <h3>五、Google Play 计费与积分权益</h3>
   <p>可选的 Pro 订阅与一次性积分加油包均通过 Google Play 计费完成，Penwren 不会获取或保存您的银行卡号或账单地址。为核验订单、发放月度或加油包积分、通过 Google Play RTDN 同步自动续订／取消／退款状态，并在卸载重装后支持「恢复购买」，Penwren 服务器会保存与随机安装凭据关联的购买凭据哈希、订单与商品标识、权益状态及积分明细记录。</p>
 
-  <h3>五、免账号机制、可选 Google 账号同步与安全</h3>
+  <h3>六、免账号机制、可选 Google 账号同步与安全</h3>
   <p>Penwren 默认无需注册或登录即可使用，也不包含广告 SDK 或第三方行为分析追踪。防滥用校验仅使用随机生成的安装会话凭据及设备 Keystore 公钥，不收集 IMEI、MAC 地址或广告标识符（AAID）。如果您自愿选择<strong>绑定 Google 账号</strong>以在换机、重装或多设备间同步 Pro 会员与积分余额，Penwren 仅在服务端保存 Google 账号标识的加盐单向哈希与脱敏邮箱提示（如 <code>ch***@gmail.com</code>），不保存明文邮箱；账号同步不备份也不上传您的文档，所有 PDF 与保险柜文件均留在设备本地，仅在您主动触发云端功能时按次传输对应内容。</p>
 
-  <h3>六、数据删除与联系我们</h3>
+  <h3>七、数据删除与联系我们</h3>
   <p>您可随时在系统“清除存储”或卸载应用，以立即移除保存在应用私有目录内的本地文档、草稿、加密保险柜文件与凭据（此前主动另存为或导出到系统“下载”、相册或其他自选目录的外部副本与备份文件不会随卸载自动删除，可在系统文件或相册应用中手动清理）；若已绑定 Google 账号同步权益，可随时在应用内退出本机同步（<strong>设置 &rarr; 会员与积分 &rarr; 退出本机同步</strong>）或永久删除服务端同步账号记录（<strong>设置 &rarr; 会员与积分 &rarr; 删除同步账号</strong>）。云端转换任务及 AI 结果会在 24 小时内自动清理。若需删除 Google 同步账号、已提交的反馈或其他服务端记录，请查看 <a href="https://cherryliwork.github.io/app-policies/penwren-account-deletion.html">账号与数据删除说明页</a>，或联系运营主体 <strong>Cherry Li</strong>：<a href="mailto:cherryli.work@gmail.com">cherryli.work@gmail.com</a>。</p>
 
-  <h3>七、页面托管说明</h3>
+  <h3>八、页面托管说明</h3>
   <p>本网页托管于 GitHub Pages，访问时 GitHub 可能会基于安全原因记录访问 IP（详见 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 通用隐私声明</a>）。本页面自身不包含任何分析或追踪脚本。</p>
 </section>
 
